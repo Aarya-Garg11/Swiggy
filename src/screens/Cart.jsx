@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import { ShoppingBag, Lock, Users, PartyPopper, Bell, Receipt, Package } from 'lucide-react'
+import { AddressButton } from '../components/AddressPicker.jsx'
 import PaymentSheet from '../components/Payment.jsx'
 import { TrackingCard } from '../components/Tracking.jsx'
 import { GiftForm, giftReady } from './Comfort.jsx'
 import { isNormalUser, useStore, useDerived, go, useNow } from '../store.jsx'
-import { Card, Btn, Badge, PageHeader, Progress, Toggle, ToggleRow, Stepper, VegDot, Countdown, cx, Disclaimer, SectionTitle } from '../components/ui.jsx'
+import { Card, Btn, Badge, PageHeader, Progress, Toggle, ToggleRow, Stepper, VegDot, Countdown, cx, Disclaimer, SectionTitle, RestaurantThumb } from '../components/ui.jsx'
 import { COUPONS, itemById, sourceById } from '../data/mock.js'
 import { computeBill, evaluateCoupon, fmt, pointsToRupees, splitFee } from '../lib/pricing.js'
 import { checkItem } from '../lib/safety.js'
@@ -71,7 +72,18 @@ export default function Cart() {
               <p className="mt-1 text-sm text-sky-900">You pay only for your items. Delivery fee {fmt(group.baseFee)} is split {ways} ways: <b>{fmt(splitFee(group.baseFee, ways))} each</b>. <Countdown until={group.expiresAt} /> left to join.</p>
             </Card>
           )}
+          {!gift && (
+            <Card className="p-4">
+              <div className="mb-2 flex items-baseline justify-between gap-2"><h2 className="font-bold text-gray-900">Delivery address</h2><span className="text-sm font-semibold text-gray-600">{r.eta}-{r.eta + 5} mins</span></div>
+              <AddressButton />
+            </Card>
+          )}
           <Card className="divide-y divide-gray-100">
+            <div className="flex items-center gap-3 p-4">
+              <RestaurantThumb r={r} className="h-13 w-13 text-2xl" />
+              <div className="min-w-0 flex-1"><div className="truncate font-extrabold text-gray-900">{r.name}</div><div className="truncate text-sm text-gray-600">{r.tagline}</div></div>
+              {!isCare && <button onClick={() => go('restaurant/' + r.id)} className="shrink-0 text-sm font-bold text-brand-ink hover:underline">+ Add items</button>}
+            </div>
             {bill.rows.map(({ item, qty, unit }) => (
               <div key={item.id} className="flex items-center gap-3 p-3">
                 {item.diet && <VegDot diet={item.diet} />}
@@ -79,6 +91,11 @@ export default function Cart() {
                 <Stepper qty={qty} onDec={() => dispatch({ type: 'cart/qty', id: item.id, delta: -1 })} onInc={() => dispatch({ type: 'cart/qty', id: item.id, delta: 1 })} />
               </div>
             ))}
+            {!isCare && (
+              <div className="p-4">
+                <input value={c.note || ''} maxLength={120} onChange={(e) => dispatch({ type: 'cart/patch', patch: { note: e.target.value } })} placeholder="Add a note for the restaurant" aria-label="Note for the restaurant" className="h-11 w-full rounded-xl bg-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+            )}
           </Card>
           {unsafe.length > 0 && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200">⚠ {unsafe.map((x) => x.name).join(', ')} {unsafe.length > 1 ? "don't" : "doesn't"} match your Safe Mode ({checkItem(unsafe[0], state.profile, d.isFasting).reasons.join(', ')}).</p>}
 
@@ -134,7 +151,7 @@ export default function Cart() {
           )}
         </div>
 
-        <div className="space-y-3 @3xl:sticky @3xl:top-4 @3xl:self-start">
+        <div className="space-y-3 @3xl:sticky @3xl:top-36 @3xl:self-start">
           <Card className="p-4">
             <h2 className="font-bold text-gray-900">Bill details</h2>
             <dl className="mt-2 space-y-1.5 text-sm">
@@ -239,6 +256,7 @@ export function OrderPlaced({ id }) {
         <Card className="p-4">
           <SectionTitle className="!mt-0">Items</SectionTitle>
           <ul className="space-y-1 text-sm">{o.items.map((l) => <li key={l.id}>{l.qty} × {itemById(l.id).name}</li>)}</ul>
+          {o.note && <p className="mt-3 rounded-xl bg-gray-50 p-3 text-sm text-gray-700"><b>Your note:</b> {o.note}</p>}
         </Card>
       )}
       <div className="flex flex-wrap gap-2"><Btn variant="outline" onClick={() => go('home')}>Back to Home</Btn><Btn variant="soft" onClick={() => go('rewards')}>See my points</Btn><Btn variant="soft" onClick={() => go('nutrition')}>Nutrition score</Btn></div>
