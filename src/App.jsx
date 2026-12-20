@@ -32,6 +32,11 @@ function Toast() {
   )
 }
 
+// A malformed link (e.g. #/food/%) must not crash the app: fall back to the raw text.
+const safeDecode = (text) => {
+  try { return decodeURIComponent(text) } catch { return text }
+}
+
 export default function App() {
   const { state } = useStore()
   const route = useRoute()
@@ -39,8 +44,8 @@ export default function App() {
 
   const screens = {
     home: <Home />,
-    ai: <Recommender key={'ai' + (route.param || '')} initialQuery={route.param ? decodeURIComponent(route.param) : null} />,
-    food: <Restaurants key={'food' + (route.param || '')} initialQuery={route.param ? decodeURIComponent(route.param) : ''} />,
+    ai: <Recommender key={'ai' + (route.param || '')} initialQuery={route.param ? safeDecode(route.param) : null} />,
+    food: <Restaurants key={'food' + (route.param || '')} initialQuery={route.param ? safeDecode(route.param) : ''} />,
     restaurant: <RestaurantMenu id={route.param} />,
     mess: <Mess />,
     together: <Together />,
