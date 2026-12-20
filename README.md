@@ -30,7 +30,13 @@ Reset any time from Profile & settings → *Reset demo* (state lives in localSto
 | Nutrition score and nudges | `src/lib/nutrition.js` |
 | Mess rotation, calendar billing, meal status | `src/lib/mess.js` |
 | App state (reducer + localStorage) and hash router | `src/store.jsx` |
-| Layout: bottom tabs (<768), drawer (768–1023), sidebar + right panel (≥1024) | `src/components/Layout.jsx` |
+| Layout: bottom tabs (<768), drawer (768–1023), top header with student tools (≥1024) | `src/components/Layout.jsx` |
+| Browsing: cuisine row, offer banners, sort and filters, restaurant grid | `src/components/Discover.jsx` |
+| Sample ratings, bestsellers, cost for two, menu categories | `src/lib/meta.js` |
+| Offers, Favourites and About pages | `src/screens/Extras.jsx` |
 
 Rewards rules (earn ₹/10, 1 pt = ₹0.10, unlock after 5 orders, bonus values) are in
 `DEFAULT_REWARDS_CONFIG` and editable in-app under Rewards → *Bonus settings (demo admin)*.
+
+Campus is a student concept project. It is not affiliated with Swiggy; restaurants, prices and
+ratings are sample data and payments are simulated.
