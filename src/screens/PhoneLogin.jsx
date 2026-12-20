@@ -46,7 +46,7 @@ export default function PhoneLogin({ onBack }) {
 
   return (
     <Card className="p-5 md:p-8">
-      <button onClick={onBack} className="-ml-2 mb-3 inline-flex min-h-10 items-center rounded-full px-2 text-sm font-bold text-gray-700 hover:bg-gray-100">← Back</button>
+      <button onClick={onBack} className="-ml-2 mb-3 inline-flex min-h-10 items-center rounded-full px-2 text-sm font-bold text-white hover:bg-white/15">← Back</button>
       {step === 'phone' ? (
         <div>
           <h1 className="text-2xl font-extrabold text-gray-900 md:text-3xl">Login or sign up</h1>

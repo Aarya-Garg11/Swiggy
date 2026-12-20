@@ -1,3 +1,4 @@
+import { photoUrl } from '../data/photos.js'
 import React, { useState } from 'react'
 import { CheckCircle2, Mail, ShieldCheck } from 'lucide-react'
 import { useStore, go } from '../store.jsx'
@@ -88,12 +89,22 @@ export default function Onboarding() {
   }
 
   if (mode !== 'student') return (
-    <div className="min-h-screen bg-gradient-to-b from-brand-soft to-white px-4 py-6 md:py-12">
-      <div className="mx-auto w-full max-w-xl">
-        <div className="mb-6 flex items-center justify-between gap-3"><Wordmark /><SampleTag /></div>
+    <div className="relative min-h-screen overflow-hidden bg-brand px-4 py-6 md:px-8">
+      <span aria-hidden className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-white/5" />
+      <span aria-hidden className="absolute -right-32 -top-40 h-[38rem] w-[38rem] rounded-full bg-white/5" />
+      <div className="relative mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3"><Wordmark light /><span className="rounded-md bg-white/15 px-2 py-1 text-xs font-semibold text-white">Student concept · sample data</span></div>
+      <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 py-8 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[1.1fr_1fr]">
+        <div className="text-white">
+          <h1 className="text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">Good food for<br />student life.</h1>
+          <p className="mt-4 max-w-md text-base md:text-lg">Order from restaurants near you, split delivery with your hostel and eat well on your budget.</p>
+          <div aria-hidden className="mt-10 hidden items-center lg:flex">
+            {['dish/d1101', 'dish/d501', 'dish/d202', 'dish/d1001'].map((k, i) => <img key={k} src={photoUrl(k)} alt="" className={cx('h-40 w-40 rounded-full object-cover shadow-2xl ring-8 ring-white/20', i > 0 && '-ml-7', i % 2 === 1 && 'mt-12')} />)}
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-xl">
         {mode === 'phone' ? <PhoneLogin onBack={() => setMode('choose')} /> : (
           <Card className="p-5 md:p-8">
-            <h1 className="text-2xl font-extrabold text-gray-900 md:text-3xl">{returning ? 'Welcome back!' : 'Hungry? Let\'s get you fed.'}</h1>
+            <h2 className="text-2xl font-extrabold text-gray-900 md:text-3xl">{returning ? 'Welcome back!' : 'Hungry? Let\'s get you fed.'}</h2>
             <p className="mt-1 text-gray-600">Choose how you want to sign in.</p>
             <div className="mt-6 space-y-3">
               <button onClick={() => setMode('phone')} className="flex w-full items-center gap-4 rounded-2xl bg-white p-4 text-left ring-1 ring-gray-200 transition hover:ring-2 hover:ring-brand">
@@ -116,6 +127,7 @@ export default function Onboarding() {
             </div>
           </Card>
         )}
+        </div>
       </div>
     </div>
   )
