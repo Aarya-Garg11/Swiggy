@@ -42,7 +42,8 @@ export function PointsMini() {
   )
 }
 
-function CartMini() {
+/** Cart summary, shown when hovering the cart in the desktop header. */
+export function CartMini() {
   const { state } = useStore()
   const { isStudent } = useDerived()
   const c = state.cart
@@ -105,22 +106,5 @@ export function TogetherAlerts({ limit = 2 }) {
       })}
       {!hosting.length && !nearby.length && <p className="mt-1 text-sm text-gray-600">No open orders within 500 m right now.</p>}
     </Card>
-  )
-}
-
-export default function RightPanel() {
-  const { state } = useStore()
-  if (state.profile.accountType === 'normal') return (
-    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 space-y-3 overflow-y-auto border-l border-gray-200 bg-gray-50 p-4 lg:block xl:w-80" aria-label="Summary">
-      <CartMini />
-    </aside>
-  )
-  return (
-    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 space-y-3 overflow-y-auto border-l border-gray-200 bg-gray-50 p-4 lg:block xl:w-80" aria-label="Summary">
-      <CartMini />
-      <BudgetMini />
-      <PointsMini />
-      <TogetherAlerts />
-    </aside>
   )
 }

@@ -15,6 +15,7 @@ import Rewards from './screens/Rewards.jsx'
 import Profile from './screens/Profile.jsx'
 import More from './screens/More.jsx'
 import Support from './screens/Support.jsx'
+import { Offers, Favourites, About } from './screens/Extras.jsx'
 import CustomerHome from './screens/CustomerHome.jsx'
 
 function Toast() {
@@ -46,7 +47,7 @@ export default function App() {
     home: <Home />,
     ai: <Recommender key={'ai' + (route.param || '')} initialQuery={route.param ? safeDecode(route.param) : null} />,
     food: <Restaurants key={'food' + (route.param || '')} initialQuery={route.param ? safeDecode(route.param) : ''} />,
-    restaurant: <RestaurantMenu id={route.param} />,
+    restaurant: <RestaurantMenu key={route.param} id={route.param} />,
     mess: <Mess />,
     together: <Together />,
     comfort: state.profile.comfortCare ? <Comfort /> : <PantryIntro />,
@@ -58,6 +59,9 @@ export default function App() {
     rewards: <Rewards />,
     profile: <Profile />,
     more: <More />,
+    offers: <Offers />,
+    favourites: <Favourites />,
+    about: <About />,
     help: <Support key={'help' + (route.param || '')} orderId={route.param} />,
   }
   // Regular customers (phone login) get a plain food app: student features aren't available.

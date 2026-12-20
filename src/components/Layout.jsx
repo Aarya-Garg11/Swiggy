@@ -1,23 +1,32 @@
 import React, { useState } from 'react'
-import { Home, Sparkles, UtensilsCrossed, CalendarDays, Users, HeartPulse, Gift, Flower2, ShoppingBag, User, Menu, X, MoreHorizontal, MapPin, Receipt, ArrowLeft, Headphones } from 'lucide-react'
+import { Home, Sparkles, UtensilsCrossed, CalendarDays, Users, HeartPulse, Gift, Flower2, ShoppingBag, User, Menu, X, MoreHorizontal, Receipt, ArrowLeft, Headphones, Search, Percent, Heart, Info } from 'lucide-react'
 import { ActiveOrderBar } from './Tracking.jsx'
 import { AddressButton } from './AddressPicker.jsx'
 import { useStore, useDerived, go, goBack } from '../store.jsx'
 
-const PARENT = { restaurant: 'food', order: 'orders', pantry: 'home', help: 'orders' }
 import { Wordmark, StudentBadge, cx, SampleTag, LogoutButton } from './ui.jsx'
-import RightPanel from './RightPanel.jsx'
+import { CartMini } from './RightPanel.jsx'
+import Footer from './Footer.jsx'
 import { computeBill, fmt } from '../lib/pricing.js'
 import { isScheduledFastToday } from '../lib/safety.js'
+
+const PARENT = { restaurant: 'food', order: 'orders', pantry: 'home', help: 'orders' }
+// Browsing pages sit on white; account and checkout pages use cards on grey.
+const WHITE = ['home', 'food', 'restaurant', 'offers', 'favourites', 'about']
+
+const EXTRA = [{ key: 'offers', label: 'Offers', icon: Percent }, { key: 'favourites', label: 'Favourites', icon: Heart }]
+const ABOUT = { key: 'about', label: 'About this project', icon: Info }
 
 export function navItems(state) {
   if (state.profile.accountType === 'normal') return [
     { key: 'home', label: 'Home', icon: Home },
-    { key: 'food', label: 'Search', icon: UtensilsCrossed },
+    { key: 'food', label: 'Search', icon: Search },
+    ...EXTRA,
     { key: 'orders', label: 'My orders', icon: Receipt },
     { key: 'cart', label: 'Cart', icon: ShoppingBag },
     { key: 'help', label: 'Help & support', icon: Headphones },
     { key: 'profile', label: 'Account', icon: User },
+    ABOUT,
   ]
   return [
     { key: 'home', label: 'Home', icon: Home },
@@ -28,10 +37,12 @@ export function navItems(state) {
     { key: 'nutrition', label: 'Nutrition', icon: HeartPulse },
     { key: 'rewards', label: 'Rewards', icon: Gift },
     { key: 'comfort', label: 'Period Pantry', icon: Flower2, pink: true },
+    ...EXTRA,
     { key: 'orders', label: 'My orders', icon: Receipt },
     { key: 'cart', label: 'Cart', icon: ShoppingBag },
     { key: 'help', label: 'Help & support', icon: Headphones },
     { key: 'profile', label: 'Profile & settings', icon: User },
+    ABOUT,
   ]
 }
 
@@ -58,18 +69,51 @@ function NavList({ route, onPick }) {
   )
 }
 
-function Sidebar({ route }) {
+const STUDENT_NAV = ['ai', 'together', 'mess', 'nutrition', 'rewards', 'comfort']
+
+/** Desktop header: logo, address, main links and cart, with the student tools in a second row. */
+function Header({ route }) {
   const { state } = useStore()
+  const p = state.profile
+  const normal = p.accountType === 'normal'
+  const count = state.cart.lines.reduce((s, l) => s + l.qty, 0)
+  const g = routeGroup(route.name)
+  const links = [
+    { key: 'food', label: 'Search', icon: Search },
+    { key: 'offers', label: 'Offers', icon: Percent },
+    { key: 'orders', label: 'Orders', icon: Receipt },
+    { key: 'help', label: 'Help', icon: Headphones },
+    { key: 'profile', label: p.name ? p.name.split(' ')[0] : 'Account', icon: User },
+  ]
+  const tools = navItems(state).filter((i) => STUDENT_NAV.includes(i.key))
   return (
-    <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-gray-200 bg-white p-4 lg:flex xl:w-60">
-      <div className="mb-4 px-1"><Wordmark /></div>
-      <div className="mb-4 min-w-0 overflow-hidden rounded-xl bg-gray-50 px-3 py-2"><AddressButton /></div>
-      <NavList route={route} />
-      <div className="mt-auto space-y-2 px-1 pt-4 text-xs text-gray-600">
-        <LogoutButton size="sm" variant="ghost" className="-ml-3" />
-        <div>Prototype · <SampleTag /></div>
+    <header className="sticky top-0 z-30 hidden bg-white shadow-[0_8px_28px_-18px_rgba(40,44,63,.45)] lg:block">
+      <div className="mx-auto flex h-20 max-w-[1200px] items-center gap-8 px-8">
+        <button onClick={() => go('home')} aria-label="Home" className="shrink-0 transition hover:scale-105"><Wordmark /></button>
+        <div className="w-56"><AddressButton /></div>
+        <nav className="ml-auto flex items-center gap-6 xl:gap-9" aria-label="Main">
+          {links.map(({ key, label, icon: Icon }) => (
+            <button key={key} onClick={() => go(key)} aria-current={g === key ? 'page' : undefined} className={cx('flex min-h-11 items-center gap-2 text-base font-semibold transition hover:text-brand', g === key ? 'text-brand' : 'text-gray-800')}><Icon size={19} /><span className="max-w-24 truncate">{label}</span></button>
+          ))}
+          <div className="group relative">
+            <button onClick={() => go('cart')} aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`} className={cx('flex min-h-11 items-center gap-2 text-base font-semibold hover:text-brand', g === 'cart' ? 'text-brand' : 'text-gray-800')}>
+              <span className={cx('grid h-6 place-items-center rounded px-2 text-sm font-bold', count ? 'bg-[#118a5c] text-white' : 'ring-2 ring-inset ring-current')}>{count}</span> Cart
+            </button>
+            {g !== 'cart' && <div className="invisible absolute right-0 top-full w-80 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"><div className="rounded-2xl border-t-4 border-brand bg-white shadow-2xl"><CartMini /></div></div>}
+          </div>
+        </nav>
       </div>
-    </aside>
+      {!normal && (
+        <div className="border-t border-gray-100">
+          <nav className="mx-auto flex h-12 max-w-[1200px] items-center gap-7 px-8" aria-label="Student tools">
+            {tools.map(({ key, label, icon: Icon, pink }) => (
+              <button key={key} onClick={() => go(key)} aria-current={g === key ? 'page' : undefined} className={cx('flex h-full items-center gap-1.5 border-b-2 text-sm font-semibold transition hover:text-brand', g === key ? 'border-brand text-brand' : 'border-transparent text-gray-600')}><Icon size={16} className={pink ? 'text-pink-500' : ''} /> {label}</button>
+            ))}
+            {p.verified && <span className="ml-auto"><StudentBadge /></span>}
+          </nav>
+        </div>
+      )}
+    </header>
   )
 }
 
@@ -78,7 +122,7 @@ function TopBar({ onMenu }) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-gray-200 bg-white/95 px-4 backdrop-blur lg:hidden">
       <button onClick={onMenu} className="hidden h-11 w-11 place-items-center rounded-xl hover:bg-gray-100 md:grid" aria-label="Open menu"><Menu /></button>
-      <button onClick={() => go('home')} aria-label="Home"><Wordmark small /></button>
+      <button onClick={() => go('home')} aria-label="Home" className="shrink-0"><Wordmark small /></button>
       <div className="ml-auto flex min-w-0 items-center gap-2">
         <AddressButton />
         {state.profile.verified && <span className="hidden sm:inline"><StudentBadge /></span>}
@@ -107,7 +151,7 @@ function BottomTabs({ route }) {
   const normal = state.profile.accountType === 'normal'
   const tabs = normal ? [
     { key: 'home', label: 'Home', icon: Home },
-    { key: 'food', label: 'Search', icon: UtensilsCrossed },
+    { key: 'food', label: 'Search', icon: Search },
     { key: 'orders', label: 'Orders', icon: Receipt },
     { key: 'help', label: 'Help', icon: Headphones },
     { key: 'profile', label: 'Account', icon: User },
@@ -138,7 +182,7 @@ function BottomTabs({ route }) {
   )
 }
 
-/** Floating "View cart" bar on phones and tablets. */
+/** Floating "View cart" bar. On desktop it only shows while browsing food. */
 function CartBar({ route }) {
   const { state } = useStore()
   const { isStudent } = useDerived()
@@ -147,8 +191,8 @@ function CartBar({ route }) {
   const bill = computeBill({ lines: c.lines, restaurantId: c.restaurantId, isStudent })
   const n = c.lines.reduce((s, l) => s + l.qty, 0)
   return (
-    <div className="fixed inset-x-0 bottom-16 z-20 px-3 pb-2 md:bottom-0 md:pb-4 lg:hidden">
-      <button onClick={() => go('cart')} className="mx-auto flex min-h-13 w-full max-w-3xl items-center justify-between gap-3 rounded-2xl bg-green-700 px-4 py-3 text-left text-white shadow-lg">
+    <div className={cx('fixed inset-x-0 bottom-16 z-20 px-3 pb-2 md:bottom-0 md:pb-4', !['restaurant', 'food'].includes(route.name) && 'lg:hidden')}>
+      <button onClick={() => go('cart')} className="mx-auto flex min-h-13 w-full max-w-3xl items-center justify-between gap-3 rounded-xl bg-[#0f7a51] px-5 py-3.5 text-left text-white shadow-xl">
         <span className="min-w-0 truncate text-sm font-semibold">{n} item{n > 1 ? 's' : ''} · {fmt(bill.total)}{bill.coupon ? ` · ${bill.coupon.code} applied` : ''}</span>
         <span className="shrink-0 font-bold">View cart →</span>
       </button>
@@ -183,25 +227,23 @@ export default function Layout({ route, children }) {
   const { isFasting } = useDerived()
   const hasCart = state.cart.lines.length > 0
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1680px]">
-      <Sidebar route={route} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar onMenu={() => setDrawer(true)} />
-        <main className={cx('@container min-w-0 flex-1 px-4 pt-4 md:px-8 md:pt-6 lg:px-6 xl:px-8', hasCart ? 'pb-40 md:pb-28 lg:pb-10' : 'pb-24 md:pb-10')}>
-          <div className="mx-auto w-full max-w-3xl lg:max-w-none">
-            {route.name !== 'home' && (
-              <button onClick={() => (route.name === 'order' ? go('orders') : goBack(PARENT[route.name] || 'home'))} className="-ml-2 mb-2 inline-flex min-h-10 items-center gap-1 rounded-full px-2 text-sm font-bold text-gray-800 hover:bg-gray-100" aria-label="Go back">
-                <ArrowLeft size={18} /> Back
-              </button>
-            )}
-            <ActiveOrderBar route={route} />
-            {isFasting && route.name !== 'home' && <FastingStrip />}
-            {state.profile.examMode && route.name !== 'home' && <ExamStrip />}
-            {children}
-          </div>
-        </main>
-      </div>
-      <RightPanel />
+    <div className={cx('flex min-h-screen flex-col', hasCart ? 'pb-36 md:pb-20' : 'pb-16 md:pb-0', WHITE.includes(route.name) ? 'bg-white' : 'bg-[#f2f2f6]')}>
+      <Header route={route} />
+      <TopBar onMenu={() => setDrawer(true)} />
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-4 md:px-8 md:pt-6">
+        <div className="@container">
+          {route.name !== 'home' && (
+            <button onClick={() => (route.name === 'order' ? go('orders') : goBack(PARENT[route.name] || 'home'))} className="-ml-2 mb-2 inline-flex min-h-10 items-center gap-1 rounded-full px-2 text-sm font-bold text-gray-800 hover:bg-gray-100" aria-label="Go back">
+              <ArrowLeft size={18} /> Back
+            </button>
+          )}
+          <ActiveOrderBar route={route} />
+          {isFasting && route.name !== 'home' && <FastingStrip />}
+          {state.profile.examMode && route.name !== 'home' && <ExamStrip />}
+          {children}
+        </div>
+      </main>
+      <Footer />
       {drawer && <Drawer route={route} onClose={() => setDrawer(false)} />}
       <CartBar route={route} />
       <BottomTabs route={route} />
