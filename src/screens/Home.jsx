@@ -1,18 +1,18 @@
 import React, { useState } from 'react'
-import { Sparkles, UtensilsCrossed, CalendarDays, Users, HeartPulse, Gift, Flower2, BookOpen, ChevronRight, Moon, Search, ShieldCheck, Star, Clock, Send, Zap, Coffee, X } from 'lucide-react'
+import { Sparkles, CalendarDays, Users, HeartPulse, Gift, Flower2, ChevronRight, Moon, ShieldCheck, Clock, Send, Zap, Coffee, X } from 'lucide-react'
 import { useStore, useDerived, go, useNow } from '../store.jsx'
 import PaymentSheet from '../components/Payment.jsx'
-import { Card, Btn, Badge, StudentBadge, Progress, Toggle, SectionTitle, SampleTag, cx, DishRow, useAddToCart, Modal, VegDot } from '../components/ui.jsx'
-import { PointsMini, TogetherAlerts } from '../components/RightPanel.jsx'
+import { Card, Btn, Badge, StudentBadge, Progress, SectionTitle, SampleTag, cx, DishRow, useAddToCart, Modal, VegDot } from '../components/ui.jsx'
+import { BudgetMini, PointsMini, TogetherAlerts } from '../components/RightPanel.jsx'
+import { MindRow, OfferBanners, RestaurantExplorer, TopRestaurants } from '../components/Discover.jsx'
 import { fmt, unitPrice, rescuePrice } from '../lib/pricing.js'
 import { safeModeSummary, isScheduledFastToday, visible, canOrderFrom } from '../lib/safety.js'
 import { todaysMeal } from '../lib/mess.js'
-import { mealLog, weeklyScore, nudges } from '../lib/nutrition.js'
-import { sourceById, DISHES, RESTAURANTS, itemById, RESCUE_DELIVERY } from '../data/mock.js'
+import { mealLog, weeklyScore } from '../lib/nutrition.js'
+import { sourceById, DISHES, itemById, RESCUE_DELIVERY } from '../data/mock.js'
 import { checkItem } from '../lib/safety.js'
-import { cycleStatus, fmtDay } from '../lib/cycle.js'
-import { splitFee } from '../lib/pricing.js'
-import { Countdown, RestaurantThumb, RestaurantCard, Photo, dishEmoji } from '../components/ui.jsx'
+import { cycleStatus } from '../lib/cycle.js'
+import { Countdown, Photo, dishEmoji } from '../components/ui.jsx'
 import { dishPhoto } from '../data/photos.js'
 
 export function BudgetTracker() {
@@ -79,21 +79,6 @@ export function TodaysMealCard() {
   )
 }
 
-function FastingToggle() {
-  const { state, dispatch } = useStore()
-  const { isFasting } = useDerived()
-  const scheduled = isScheduledFastToday(state.profile)
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/5">
-      <div className="min-w-0">
-        <div className="font-semibold text-gray-900">Fasting today?</div>
-        <div className="text-sm text-gray-600">{scheduled ? 'Today is one of your fasting days.' : 'For Ekadashi, Navratri or any one-off fast.'} We'll show fasting-friendly dishes.</div>
-      </div>
-      <Toggle checked={isFasting} onChange={(v) => dispatch({ type: 'fastingOverride', value: v === scheduled ? null : v })} label="Fasting today" />
-    </div>
-  )
-}
-
 export function StudySnacks() {
   const { state } = useStore()
   const { isFasting } = useDerived()
@@ -115,21 +100,6 @@ export function StudySnacks() {
     </section>
   )
 }
-
-export const CUISINE_TILES = [
-  { label: 'Thalis', emoji: '🍛', q: 'thali' },
-  { label: 'South Indian', emoji: '🥞', q: 'south' },
-  { label: 'Wraps', emoji: '🌯', q: 'wrap' },
-  { label: 'Healthy', emoji: '🥗', q: 'bowl' },
-  { label: 'Biryani', emoji: '🍗', q: 'biryani' },
-  { label: 'Chai & poha', emoji: '☕', q: 'poha' },
-  { label: 'Late night', emoji: '🍜', q: 'late' },
-  { label: 'Jain', emoji: '🥘', q: 'jain' },
-  { label: 'Pizza', emoji: '🍕', q: 'pizza' },
-  { label: 'Momos', emoji: '🥟', q: 'momo' },
-  { label: 'Punjabi', emoji: '🫓', q: 'punjabi' },
-  { label: 'Desserts', emoji: '🍨', q: 'sweet' },
-]
 
 /** Small on/off pill used in the greeting row. */
 function PillToggle({ icon, label, checked, onChange, tone }) {
@@ -342,20 +312,20 @@ function RescueDeals() {
     <section id="rescue" className="scroll-mt-20">
       <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900">🔥 Ready now · cancelled orders <SampleTag /></h2>
+          <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl">🔥 Ready now · cancelled orders <SampleTag /></h2>
           <p className="text-sm text-gray-600">Someone cancelled after it was cooked. You help stop it going to waste, so you pay <b className="text-gray-900">40–50% less</b> than ordering it fresh.</p>
         </div>
       </div>
       {deals.length > 0 ? (
-        <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
+        <div className="no-scrollbar -mx-1 flex snap-x gap-4 overflow-x-auto px-1 pb-2 pt-1">
           {deals.map((x) => {
             const dish = itemById(x.dishId)
             const r = sourceById(dish.r)
             const price = rescuePrice(dish, x)
             const save = freshCost(dish, d.isStudent) - (price + RESCUE_DELIVERY)
             return (
-              <div key={x.id} className="flex w-60 shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-white p-3 ring-1 ring-black/5">
-                <div className="relative -mx-3 -mt-3 mb-1 h-28">
+              <div key={x.id} className="flex w-64 shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-white p-3 ring-1 ring-gray-200">
+                <div className="relative -mx-3 -mt-3 mb-1 h-36">
                   <Photo src={dishPhoto(dish.id)} emoji={dishEmoji(dish)} hue={r.hue} alt={dish.name} className="h-full w-full" emojiClass="text-4xl" />
                   <span className="absolute left-2 top-2 rounded-md bg-red-600 px-1.5 py-0.5 text-xs font-bold text-white">{x.off}% OFF</span>
                   <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md bg-white/90 px-1.5 py-0.5 text-xs font-semibold text-red-700"><Clock size={12} /><Countdown until={x.expiresAt} /></span>
@@ -415,7 +385,7 @@ function FeatureTiles({ score }) {
   ]
   return (
     <section>
-      <h2 className="mb-3 text-lg font-bold text-gray-900">Made for students</h2>
+      <h2 className="mb-3 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl">Made for students</h2>
       <div className={cx('grid grid-cols-3 gap-2.5', tiles.length === 6 ? '@2xl:grid-cols-6' : '@2xl:grid-cols-5')}>
         {tiles.map(({ key, label, sub, icon: Icon, tone }) => (
           <button key={key} onClick={() => go(key)} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white px-2 py-3 text-center ring-1 ring-black/5 transition hover:shadow-md hover:ring-brand">
@@ -429,42 +399,12 @@ function FeatureTiles({ score }) {
   )
 }
 
-/** Normal ordering: search, cuisines, a few restaurants. */
-function OrderFood() {
-  const { state } = useStore()
-  const d = useDerived()
-  const p = state.profile
-  const [q, setQ] = useState('')
-  const restaurants = RESTAURANTS.map((r) => {
-    const dishes = DISHES.filter((x) => x.r === r.id)
-    const safe = dishes.filter((x) => checkItem(x, p, d.isFasting).safe).length
-    return { r, total: dishes.length, safe }
-  }).filter((x) => p.showAll || x.safe > 0)
-    .sort((a, b) => (p.examMode ? a.r.eta - b.r.eta : b.safe / b.total - a.safe / a.total || a.r.eta - b.r.eta))
-    .slice(0, 4)
+/** Budget, points and shared orders at a glance. */
+function WeekStrip() {
   return (
     <section>
-      <h2 className="mb-3 text-xl font-extrabold text-gray-900">Order food</h2>
-      <form onSubmit={(e) => { e.preventDefault(); go('food/' + encodeURIComponent(q.trim())) }} className="flex items-center rounded-xl border border-gray-300 bg-white focus-within:border-brand">
-        <Search size={18} className="ml-3 shrink-0 text-gray-500" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search poha, thali, biryani…" aria-label="Search food" className="h-12 w-full rounded-xl px-3 outline-none" />
-      </form>
-      <h3 className="mt-5 text-lg font-extrabold text-gray-900">What's on your mind?</h3>
-      <div className="no-scrollbar -mx-1 mt-2 flex flex-nowrap gap-3 overflow-x-auto px-1 pb-1">
-        {CUISINE_TILES.map((c) => (
-          <button key={c.label} onClick={() => go('food/' + c.q)} className="flex w-20 shrink-0 flex-col items-center gap-1.5">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-orange-50 to-amber-100 text-3xl ring-1 ring-orange-100 transition hover:scale-105" aria-hidden>{c.emoji}</span>
-            <span className="text-xs font-semibold leading-tight text-gray-700">{c.label}</span>
-          </button>
-        ))}
-      </div>
-      <h3 className="mt-5 text-lg font-extrabold text-gray-900">Top picks near {p.block}</h3>
-      <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-6 @lg:grid-cols-2 @4xl:grid-cols-4">
-        {restaurants.map(({ r, total, safe }) => (
-          <RestaurantCard key={r.id} r={r} matchLabel={safe === total ? '✓ All dishes suit you' : `${safe} dishes suit you`} />
-        ))}
-      </div>
-      <Btn variant="outline" className="mt-4 w-full" onClick={() => go('food')}>See all restaurants</Btn>
+      <h2 className="mb-3 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl">Your week</h2>
+      <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-3"><BudgetMini /><PointsMini /><TogetherAlerts limit={1} /></div>
     </section>
   )
 }
@@ -479,9 +419,9 @@ export default function Home() {
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <div>
-        <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-extrabold text-gray-900 md:text-3xl">{greet}{p.name ? `, ${p.name}` : ''} 👋</h1>{p.verified && <StudentBadge />}</div>
+        <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{greet}{p.name ? `, ${p.name}` : ''}</h1>{p.verified && <span className="lg:hidden"><StudentBadge /></span>}</div>
         <p className="mt-1 flex items-center gap-1 text-sm text-gray-600"><ShieldCheck size={14} className="shrink-0 text-green-700" /> Showing food that suits you: {safeModeSummary(p, d.isFasting)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <PillToggle icon="📚" label="Exam week" checked={p.examMode} tone="bg-violet-600 text-white ring-violet-600" onChange={(v) => dispatch({ type: 'profile', patch: { examMode: v } })} />
@@ -494,10 +434,15 @@ export default function Home() {
         {p.examMode && <ExamKit />}
       </>}
       <AskHero />
+      <MindRow />
       <RescueDeals />
       <FeatureTiles score={score} />
+      <WeekStrip />
       {state.mess && <TodaysMealCard />}
-      <OrderFood />
+      <OfferBanners />
+      <TopRestaurants title={`Top restaurants near ${p.block}`} />
+      <hr className="border-gray-200" />
+      <RestaurantExplorer title="Restaurants with online food delivery" />
     </div>
   )
 }
