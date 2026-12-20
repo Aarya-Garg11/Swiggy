@@ -1,6 +1,7 @@
 import React from 'react'
 import { createPortal } from 'react-dom'
-import { Info, Minus, Plus, ShieldCheck, ShieldAlert, X, LogOut, Star } from 'lucide-react'
+import { Info, Minus, Plus, ShieldCheck, ShieldAlert, X, LogOut, Star, Heart } from 'lucide-react'
+import { ratingCount, costForTwo, dishRating, isBestseller } from '../lib/meta.js'
 import { useStore, useDerived, useNow, go } from '../store.jsx'
 import { checkItem, safeModeSummary } from '../lib/safety.js'
 import { unitPrice, fmt } from '../lib/pricing.js'
@@ -9,17 +10,17 @@ import { dishPhoto, restaurantPhoto } from '../data/photos.js'
 
 export const cx = (...a) => a.filter(Boolean).join(' ')
 
-export function Wordmark({ small }) {
+export function Wordmark({ small, light }) {
   return (
-    <div className="flex items-center gap-2 select-none">
-      <span className={cx('grid place-items-center rounded-xl bg-brand text-white font-black', small ? 'h-8 w-8 text-base' : 'h-9 w-9 text-lg')}>c</span>
-      <span className={cx('font-extrabold tracking-tight text-gray-900', small ? 'text-lg' : 'text-xl')}>campus</span>
+    <div className="flex select-none items-center gap-2">
+      <span className={cx('grid place-items-center rounded-2xl rounded-bl-md font-black', light ? 'bg-white text-brand' : 'bg-brand text-white', small ? 'h-9 w-9 text-lg' : 'h-11 w-11 text-2xl')}>c</span>
+      <span className={cx('font-black tracking-tight', light ? 'text-white' : 'text-gray-900', small ? 'text-lg' : 'text-2xl')}>campus</span>
     </div>
   )
 }
 
 export function Card({ className, children, ...p }) {
-  return <div className={cx('rounded-2xl bg-white shadow-sm ring-1 ring-black/5', className)} {...p}>{children}</div>
+  return <div className={cx('rounded-2xl bg-white ring-1 ring-gray-200/80', className)} {...p}>{children}</div>
 }
 
 export function Btn({ variant = 'primary', size = 'md', className, children, ...p }) {
@@ -52,7 +53,7 @@ export function StudentBadge() {
 }
 
 export function SampleTag({ className }) {
-  return <span className={cx('inline-flex items-center rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-600', className)}>Sample data</span>
+  return <span className={cx('inline-flex shrink-0 items-center whitespace-nowrap rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-600', className)}>Sample data</span>
 }
 
 export function Toggle({ checked, onChange, disabled, label, id }) {
@@ -210,40 +211,101 @@ const EMOJI_RULES = [[/dosa|uttapam|idli|vada/i, '🥞'], [/thali/i, '🍛'], [/
   [/poha|upma|sabudana/i, '🍲'], [/fruit|banana|apple/i, '🍎'], [/samosa|pakora|fries|chips|makhana/i, '🥟'], [/pad|tampon|cup|liner|bottle|patch/i, '🌸']]
 export const dishEmoji = (dish) => EMOJI_RULES.find(([re]) => re.test(dish.name))?.[1] || '🍽️'
 
-export function DishRow({ dish, onAdd, compact }) {
+export function StarRating({ value, className }) {
+  return <span className={cx('inline-flex items-center gap-1 font-bold text-[#116649]', className)}><Star size={13} className="fill-current" aria-hidden />{value}</span>
+}
+
+function AddControl({ dish, onAdd }) {
   const { state, dispatch } = useStore()
-  const { isStudent, isFasting } = useDerived()
-  const { safe, reasons } = checkItem(dish, state.profile, isFasting)
   const line = state.cart.lines.find((l) => l.id === dish.id && state.cart.restaurantId === dish.r)
+  if (!line) return <button onClick={() => onAdd(dish)} aria-label={`Add ${dish.name}`} className="h-10 w-[7.25rem] shrink-0 rounded-lg bg-white text-lg font-extrabold text-[#118a5c] shadow-md ring-1 ring-gray-200 transition hover:bg-gray-100">ADD</button>
+  const b = 'grid h-10 flex-1 place-items-center rounded-lg hover:bg-gray-100'
+  return (
+    <div className="flex h-10 w-[7.25rem] shrink-0 items-center rounded-lg bg-white font-extrabold text-[#118a5c] shadow-md ring-1 ring-gray-200">
+      <button className={b} onClick={() => dispatch({ type: 'cart/qty', id: dish.id, delta: -1 })} aria-label="Remove one"><Minus size={16} /></button>
+      <span className="w-6 text-center">{line.qty}</span>
+      <button className={b} onClick={() => dispatch({ type: 'cart/qty', id: dish.id, delta: 1 })} aria-label="Add one"><Plus size={16} /></button>
+    </div>
+  )
+}
+
+function DishPrice({ dish, light, className }) {
+  const { isStudent } = useDerived()
   const price = unitPrice(dish, isStudent)
   return (
-    <div className={cx('flex gap-3 rounded-2xl bg-white p-4 ring-1', safe ? 'ring-black/5' : 'ring-red-200 bg-red-50/40')}>
+    <div className={cx('flex flex-wrap items-baseline gap-x-1.5 text-base', className)}>
+      {price !== dish.price && <span className={cx('line-through', light ? 'text-white/70' : 'text-gray-500')}>{fmt(dish.price)}</span>}
+      <span className={cx('font-bold', light ? 'text-white' : 'text-gray-900')}>{fmt(price)}</span>
+      {price !== dish.price && !light && <span className="text-xs font-semibold text-sky-700">student price</span>}
+    </div>
+  )
+}
+
+const dishHue = (dish) => RESTAURANTS.find((x) => x.id === dish.r)?.hue
+
+/** Large photo, full description, nutrition and allergens for one dish. */
+function DishSheet({ dish, reasons, onAdd, onClose }) {
+  const facts = [['Calories', dish.kcal, 'kcal'], ['Protein', dish.protein, 'g'], ['Carbs', dish.carbs, 'g'], ['Fat', dish.fat, 'g']].filter(([, v]) => v !== undefined)
+  const rate = dishRating(dish.id)
+  return (
+    <Modal title={dish.name} onClose={onClose}>
+      <Photo src={dishPhoto(dish.id)} emoji={dishEmoji(dish)} alt={dish.name} hue={dishHue(dish)} className="h-60 w-full rounded-2xl" emojiClass="text-7xl" />
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-x-2">{dish.diet && <VegDot diet={dish.diet} />}{isBestseller(dish.id) && <span className="text-sm font-bold text-brand-ink">Bestseller</span>}<StarRating value={rate.stars} className="text-sm" /><span className="text-sm text-gray-600">({rate.count})</span></div>
+          <DishPrice dish={dish} className="mt-1 text-lg" />
+        </div>
+        <AddControl dish={dish} onAdd={(x) => { onClose(); onAdd(x) }} />
+      </div>
+      {dish.desc && <p className="mt-3 text-sm leading-relaxed text-gray-700">{dish.desc}</p>}
+      {facts.length > 0 && <div className="mt-4 flex justify-around gap-2 rounded-2xl bg-gray-50 p-3 text-center">{facts.map(([l, v, u]) => <div key={l}><div className="font-extrabold text-gray-900">{v}<span className="text-xs font-semibold text-gray-600"> {u}</span></div><div className="text-xs text-gray-600">{l}</div></div>)}</div>}
+      <div className="mt-3"><DishBadges dish={dish} reasons={reasons} /></div>
+      <p className="mt-3 text-xs text-gray-600">Nutrition is estimated and allergens are declared by the restaurant. If you have a severe allergy, check with them first.</p>
+    </Modal>
+  )
+}
+
+export function DishRow({ dish, onAdd, compact, flat }) {
+  const { state } = useStore()
+  const { isFasting } = useDerived()
+  const [open, setOpen] = React.useState(false)
+  const { safe, reasons } = checkItem(dish, state.profile, isFasting)
+  const rate = dishRating(dish.id)
+  const box = flat
+    ? cx('py-6', !safe && '-mx-3 rounded-2xl bg-red-50/60 px-3')
+    : cx('rounded-2xl p-4 ring-1', safe ? 'bg-white ring-gray-200' : 'bg-red-50/40 ring-red-200')
+  return (
+    <div className={cx('flex justify-between gap-4', box)}>
       <div className="min-w-0 flex-1">
-        <div className="flex items-start gap-2">
-          {dish.diet && <span className="mt-1"><VegDot diet={dish.diet} /></span>}
-          <div className="min-w-0">
-            <div className="text-[17px] font-bold leading-snug text-gray-900">{dish.name}</div>
-            {!compact && dish.desc && <div className="text-sm text-gray-600">{dish.desc}</div>}
-          </div>
-        </div>
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm">
-          <span className="font-bold text-gray-900">{fmt(price)}</span>
-          {price !== dish.price && <span className="text-gray-500 line-through">{fmt(dish.price)}</span>}
-          {price !== dish.price && <span className="text-xs font-semibold text-sky-700">student price</span>}
-          {dish.protein !== undefined && <span className="text-xs text-gray-600">· ~{dish.protein} g protein (est.)</span>}
-        </div>
+        <div className="flex items-center gap-2">{dish.diet && <VegDot diet={dish.diet} />}{isBestseller(dish.id) && <span className="text-[13px] font-bold text-brand-ink">Bestseller</span>}</div>
+        <button onClick={() => setOpen(true)} className="mt-1 block text-left text-[17px] font-bold leading-snug text-gray-800 hover:text-black md:text-lg">{dish.name}</button>
+        <DishPrice dish={dish} />
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-[13px] text-gray-600"><StarRating value={rate.stars} /><span>({rate.count})</span>{dish.protein !== undefined && <span>· ~{dish.protein} g protein (est.)</span>}</div>
+        {!compact && dish.desc && <p className="mt-2 line-clamp-2 text-[15px] leading-snug text-gray-600">{dish.desc}</p>}
         <DishBadges dish={dish} reasons={safe ? null : reasons} />
       </div>
-      <div className="relative shrink-0 self-start pb-4">
-        <Photo src={dishPhoto(dish.id)} emoji={dishEmoji(dish)} hue={RESTAURANTS.find((x) => x.id === dish.r)?.hue} className="h-24 w-28 rounded-2xl sm:h-28 sm:w-32" emojiClass="text-4xl" />
-        <div className="absolute inset-x-0 bottom-0 flex justify-center">
-          {line ? (
-            <div className="rounded-xl bg-white shadow-md"><Stepper qty={line.qty} onDec={() => dispatch({ type: 'cart/qty', id: dish.id, delta: -1 })} onInc={() => dispatch({ type: 'cart/qty', id: dish.id, delta: 1 })} /></div>
-          ) : (
-            <button onClick={() => onAdd(dish)} aria-label={`Add ${dish.name}`} className="h-10 w-24 rounded-xl border border-gray-200 bg-white text-base font-extrabold text-green-700 shadow-md hover:bg-gray-50">ADD</button>
-          )}
-        </div>
+      <div className="relative shrink-0 self-start pb-5">
+        <button onClick={() => setOpen(true)} aria-label={`Details of ${dish.name}`} className="block overflow-hidden rounded-2xl">
+          <Photo src={dishPhoto(dish.id)} emoji={dishEmoji(dish)} hue={dishHue(dish)} className={cx('transition duration-300 hover:scale-105', compact ? 'h-28 w-32' : 'h-32 w-32 md:h-36 md:w-40')} emojiClass="text-5xl" />
+        </button>
+        <div className="absolute inset-x-0 bottom-0 flex justify-center"><AddControl dish={dish} onAdd={onAdd} /></div>
       </div>
+      {open && <DishSheet dish={dish} reasons={safe ? null : reasons} onAdd={onAdd} onClose={() => setOpen(false)} />}
+    </div>
+  )
+}
+
+/** Photo tile used in "Top picks" on a restaurant menu. */
+export function DishTile({ dish, onAdd }) {
+  return (
+    <div className="relative h-72 w-64 shrink-0 overflow-hidden rounded-3xl bg-gray-900 text-white">
+      <Photo src={dishPhoto(dish.id)} emoji={dishEmoji(dish)} hue={dishHue(dish)} className="absolute inset-0 h-full w-full" emojiClass="text-8xl" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-black/75" />
+      <div className="absolute inset-x-0 top-0 p-4">
+        <div className="flex items-center gap-2"><span className="grid rounded-sm bg-white"><VegDot diet={dish.diet} /></span><span className="text-xs font-bold">Bestseller</span></div>
+        <div className="mt-1.5 line-clamp-2 text-lg font-extrabold leading-tight">{dish.name}</div>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4"><DishPrice dish={dish} light /><AddControl dish={dish} onAdd={onAdd} /></div>
     </div>
   )
 }
@@ -313,34 +375,49 @@ export function Photo({ src, emoji, hue = 'from-orange-100 to-amber-100', alt = 
 /** Best offer to show on a restaurant card (like the "₹X OFF" strip on delivery apps). */
 export function offerFor(r, isStudent) {
   const own = COUPONS.find((c) => c.restaurantId === r.id)
-  if (own) return `${own.value}% OFF UPTO ₹${own.maxDiscount}`
-  if (isStudent) return 'STUDENT PRICE · 20% OFF'
-  return 'FLAT ₹30 OFF ABOVE ₹149'
+  if (own) return { big: `${own.value}% OFF`, small: `UPTO ₹${own.maxDiscount}` }
+  if (isStudent) return { big: '20% OFF', small: 'UPTO ₹40' }
+  return { big: '₹30 OFF', small: 'ABOVE ₹149' }
+}
+
+export function HeartButton({ id, name, className }) {
+  const { state, dispatch } = useStore()
+  const on = (state.favs || []).includes(id)
+  return (
+    <button onClick={() => dispatch({ type: 'fav/toggle', id })} aria-pressed={on} aria-label={on ? `Remove ${name} from favourites` : `Save ${name} to favourites`} className={cx('grid h-10 w-10 place-items-center rounded-full', className)}>
+      <Heart size={22} className={cx('drop-shadow transition active:scale-125', on && 'fill-brand text-brand')} />
+    </button>
+  )
 }
 
 /** Big, image-first restaurant card. */
 export function RestaurantCard({ r, from, matchLabel, matchTone = 'green', badges, onClick }) {
   const { isStudent } = useDerived()
+  const offer = offerFor(r, isStudent)
   return (
-    <button onClick={onClick || (() => go('restaurant/' + r.id))} className="group block w-full min-w-0 text-left">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-sm transition group-hover:scale-[0.98]">
-        <Photo src={restaurantPhoto(r.id)} emoji={r.emoji} hue={r.hue} className="h-full w-full" emojiClass="text-6xl" />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 pb-2 pt-8">
-          <div className="text-base font-black uppercase leading-tight tracking-tight text-white">{offerFor(r, isStudent)}</div>
+    <div className="relative transition duration-200 hover:scale-[0.97]">
+      <button onClick={onClick || (() => go('restaurant/' + r.id))} className="block w-full min-w-0 text-left">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-md">
+          <Photo src={restaurantPhoto(r.id)} emoji={r.emoji} hue={r.hue} className="h-full w-full" emojiClass="text-6xl" />
+          <div className="absolute inset-x-0 bottom-0 flex items-baseline gap-1.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-2 pt-12 text-white">
+            <span className="text-xl font-black tracking-tight">{offer.big}</span><span className="text-sm font-extrabold">{offer.small}</span>
+          </div>
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
+          {r.lateNight && <span className="absolute left-2 top-2 rounded-md bg-black/75 px-2 py-1 text-[10px] font-bold text-white">OPEN TILL 3 AM</span>}
         </div>
-        {r.lateNight && <span className="absolute left-2 top-2 rounded-md bg-gray-900/80 px-1.5 py-0.5 text-[10px] font-bold text-white">OPEN TILL 3 AM</span>}
-      </div>
-      <div className="mt-2 px-1">
-        <div className="truncate text-[17px] font-extrabold text-gray-900">{r.name}</div>
-        <div className="flex items-center gap-1.5 text-sm font-semibold text-gray-800">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-green-700"><Star size={11} className="fill-white text-white" /></span>
-          {r.rating} <span className="text-gray-400">•</span> {r.eta}-{r.eta + 5} mins
+        <div className="mt-3 px-1">
+          <div className="truncate text-lg font-bold leading-tight text-gray-900">{r.name}</div>
+          <div className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-gray-900">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#116649]"><Star size={11} className="fill-white text-white" aria-hidden /></span>
+            {r.rating} <span className="text-gray-600">({ratingCount(r.id)})</span> <span aria-hidden>•</span> {r.eta}-{r.eta + 5} mins
+          </div>
+          <div className="mt-0.5 truncate text-[15px] text-gray-600">{r.tagline.split(' · ').join(', ')}</div>
+          <div className="truncate text-[15px] text-gray-600">{r.distanceKm} km • ₹{costForTwo(r.id)} for two{from != null ? ` • from ₹${from}` : ''}</div>
+          {(matchLabel || badges) && <div className="mt-1.5 flex flex-wrap gap-1">{matchLabel && <Badge tone={matchTone}>{matchLabel}</Badge>}{badges}</div>}
         </div>
-        <div className="truncate text-sm text-gray-600">{r.tagline}</div>
-        <div className="truncate text-sm text-gray-600">{r.distanceKm} km{from != null ? ` · from ₹${from}` : ''}</div>
-        {(matchLabel || badges) && <div className="mt-1 flex flex-wrap gap-1">{matchLabel && <Badge tone={matchTone}>{matchLabel}</Badge>}{badges}</div>}
-      </div>
-    </button>
+      </button>
+      <HeartButton id={r.id} name={r.name} className="absolute right-1 top-1 text-white" />
+    </div>
   )
 }
 

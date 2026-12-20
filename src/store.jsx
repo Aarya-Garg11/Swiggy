@@ -43,6 +43,7 @@ function freshState() {
     rewardsConfig: DEFAULT_REWARDS_CONFIG,
     streakClaimedWeek: null,
     lastOrderId: null,
+    favs: [],                 // saved restaurant ids
     toast: null,
   }
 }
@@ -83,6 +84,12 @@ function reducer(state, a) {
     case 'toast':
       return { ...state, toast: a.toast ? { id: uid(), ...a.toast } : null }
 
+    case 'fav/toggle': {
+      const favs = state.favs || []
+      const on = favs.includes(a.id)
+      return { ...state, favs: on ? favs.filter((x) => x !== a.id) : [...favs, a.id], toast: { id: uid(), text: on ? 'Removed from favourites' : 'Added to favourites' } }
+    }
+
     case 'cart/add': {
       const c = state.cart
       const same = c.restaurantId === a.restaurantId
@@ -90,14 +97,14 @@ function reducer(state, a) {
       const i = lines.findIndex((l) => l.id === a.id)
       if (i >= 0) lines[i] = { ...lines[i], qty: lines[i].qty + 1 }
       else lines.push({ id: a.id, qty: 1 })
-      return { ...state, cart: { ...c, restaurantId: a.restaurantId, lines, joinGroupId: same ? c.joinGroupId : null, couponCode: same ? c.couponCode : 'auto' } }
+      return { ...state, cart: { ...c, restaurantId: a.restaurantId, lines, joinGroupId: same ? c.joinGroupId : null, couponCode: same ? c.couponCode : 'auto', note: same ? c.note : '' } }
     }
     case 'cart/qty': {
       const lines = state.cart.lines.map((l) => (l.id === a.id ? { ...l, qty: l.qty + a.delta } : l)).filter((l) => l.qty > 0)
       return { ...state, cart: lines.length ? { ...state.cart, lines } : { ...state.cart, lines, restaurantId: null, joinGroupId: null } }
     }
     case 'cart/set':
-      return { ...state, cart: { ...state.cart, joinGroupId: null, couponCode: 'auto', ...a.cart } }
+      return { ...state, cart: { ...state.cart, joinGroupId: null, couponCode: 'auto', note: '', ...a.cart } }
     case 'cart/patch':
       return { ...state, cart: { ...state.cart, ...a.patch } }
     case 'cart/clear':
@@ -115,6 +122,7 @@ function reducer(state, a) {
         pointsUsed: bill.pointsUsed, pointsDiscount: bill.pointsDiscount, total: bill.total, pointsEarned: bill.pointsEarned,
         placedAt: Date.now(), kindCare: isCare, discreet: isCare && state.cart.discreet, joinedGroupId: liveGroup ? liveGroup.id : null,
         paidVia: a.paidVia || 'upi', payRef: a.payRef || null,
+        note: state.cart.note?.trim() || null,
         // Period Pantry gift: delivered to someone else's hostel. Her phone number is never collected;
         // the rider calls the sender, who lets her know.
         gift: isCare && state.cart.gift ? { ...state.cart.gift } : null,
