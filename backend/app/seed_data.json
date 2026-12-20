@@ -1,0 +1,2201 @@
+{
+ "restaurants": [
+  {
+   "id": "r1",
+   "name": "Annapurna Thali House",
+   "cuisine": "North Indian",
+   "tagline": "Thalis · North Indian",
+   "rating": 4.3,
+   "eta": 28,
+   "distanceKm": 1.2,
+   "deliveryFee": 30,
+   "studentDiscount": 10,
+   "hue": "from-amber-200 to-orange-300",
+   "emoji": "🍛"
+  },
+  {
+   "id": "r2",
+   "name": "Shree Jain Bhojanalaya",
+   "cuisine": "Jain",
+   "tagline": "Pure Jain · Gujarati",
+   "rating": 4.5,
+   "eta": 30,
+   "distanceKm": 1.6,
+   "deliveryFee": 25,
+   "studentDiscount": 10,
+   "hue": "from-lime-200 to-green-300",
+   "emoji": "🥘"
+  },
+  {
+   "id": "r3",
+   "name": "Wrap Station",
+   "cuisine": "Wraps",
+   "tagline": "Wraps · Rolls",
+   "rating": 4.2,
+   "eta": 22,
+   "distanceKm": 0.8,
+   "deliveryFee": 30,
+   "studentDiscount": 10,
+   "hue": "from-yellow-200 to-amber-300",
+   "emoji": "🌯"
+  },
+  {
+   "id": "r4",
+   "name": "South Spice Express",
+   "cuisine": "South Indian",
+   "tagline": "Idli · Dosa · Curd rice",
+   "rating": 4.4,
+   "eta": 20,
+   "distanceKm": 0.9,
+   "deliveryFee": 25,
+   "studentDiscount": 10,
+   "hue": "from-emerald-200 to-teal-300",
+   "emoji": "🥞"
+  },
+  {
+   "id": "r5",
+   "name": "Biryani Adda",
+   "cuisine": "Biryani",
+   "tagline": "Biryani · Mughlai",
+   "rating": 4.1,
+   "eta": 35,
+   "distanceKm": 2.1,
+   "deliveryFee": 40,
+   "studentDiscount": 5,
+   "hue": "from-orange-200 to-red-300",
+   "emoji": "🍗"
+  },
+  {
+   "id": "r6",
+   "name": "Green Bowl Co.",
+   "cuisine": "Healthy",
+   "tagline": "Bowls · Salads · Smoothies",
+   "rating": 4.6,
+   "eta": 25,
+   "distanceKm": 1.4,
+   "deliveryFee": 35,
+   "studentDiscount": 10,
+   "hue": "from-green-200 to-emerald-300",
+   "emoji": "🥗"
+  },
+  {
+   "id": "r7",
+   "name": "Chai & Poha Point",
+   "cuisine": "Snacks",
+   "tagline": "Breakfast · Chai · Snacks",
+   "rating": 4.3,
+   "eta": 15,
+   "distanceKm": 0.4,
+   "deliveryFee": 20,
+   "studentDiscount": 10,
+   "hue": "from-amber-100 to-yellow-300",
+   "emoji": "☕"
+  },
+  {
+   "id": "r8",
+   "name": "Midnight Maggi Hub",
+   "cuisine": "Late night",
+   "tagline": "Late night · Snacks · till 3 AM",
+   "rating": 4,
+   "eta": 20,
+   "distanceKm": 0.7,
+   "deliveryFee": 30,
+   "studentDiscount": 5,
+   "lateNight": true,
+   "hue": "from-indigo-200 to-violet-300",
+   "emoji": "🍜"
+  }
+ ],
+ "care_store": {
+  "id": "care",
+  "name": "Campus Essentials",
+  "cuisine": "Store",
+  "tagline": "Partner store · personal care",
+  "rating": 4.5,
+  "eta": 25,
+  "distanceKm": 1,
+  "deliveryFee": 20,
+  "studentDiscount": 0,
+  "hue": "from-rose-100 to-pink-200",
+  "emoji": "🛍️",
+  "isStore": true
+ },
+ "dishes": [
+  {
+   "id": "d101",
+   "r": "r1",
+   "name": "Mixed Veg Thali",
+   "price": 89,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 15,
+   "kcal": 650,
+   "tags": [
+    "vegetables",
+    "balanced",
+    "filling",
+    "healthy"
+   ],
+   "course": "main",
+   "desc": "Seasonal sabzi, dal, 3 roti, rice, salad"
+  },
+  {
+   "id": "d102",
+   "r": "r1",
+   "name": "Dal-Rice Thali",
+   "price": 99,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 16,
+   "kcal": 620,
+   "tags": [
+    "balanced",
+    "filling",
+    "vegetables"
+   ],
+   "course": "main",
+   "desc": "Dal tadka, jeera rice, aloo-gobi, papad"
+  },
+  {
+   "id": "d103",
+   "r": "r1",
+   "name": "Rajma Chawal",
+   "price": 119,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 17,
+   "kcal": 600,
+   "tags": [
+    "filling",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "Slow-cooked rajma with steamed rice"
+  },
+  {
+   "id": "d104",
+   "r": "r1",
+   "name": "Paneer Butter Masala + 2 Roti",
+   "price": 159,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 22,
+   "kcal": 720,
+   "tags": [
+    "filling",
+    "highProtein"
+   ],
+   "course": "main",
+   "desc": "Rich tomato gravy, soft paneer"
+  },
+  {
+   "id": "d105",
+   "r": "r1",
+   "name": "Chole Bhature",
+   "price": 109,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "protein": 14,
+   "kcal": 820,
+   "tags": [
+    "junk",
+    "fried",
+    "filling",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "2 bhature, chole, pickle"
+  },
+  {
+   "id": "d106",
+   "r": "r1",
+   "name": "Aloo Paratha with Curd",
+   "price": 79,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "protein": 9,
+   "kcal": 480,
+   "tags": [
+    "quick"
+   ],
+   "course": "main",
+   "desc": "2 parathas, curd, pickle"
+  },
+  {
+   "id": "d107",
+   "r": "r1",
+   "name": "Navratri Vrat Thali",
+   "price": 149,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 12,
+   "kcal": 720,
+   "tags": [
+    "filling",
+    "balanced",
+    "vrat"
+   ],
+   "course": "main",
+   "desc": "Kuttu puri, aloo sabzi, samak rice, curd · sendha namak"
+  },
+  {
+   "id": "d108",
+   "r": "r1",
+   "name": "Sabudana Vada (3) with Curd",
+   "price": 79,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "peanut",
+    "dairy"
+   ],
+   "protein": 6,
+   "kcal": 430,
+   "tags": [
+    "fried",
+    "quick",
+    "vrat"
+   ],
+   "course": "snack",
+   "desc": "Crisp vadas, sendha namak"
+  },
+  {
+   "id": "d109",
+   "r": "r1",
+   "name": "Egg Curry + Jeera Rice",
+   "price": 119,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg"
+   ],
+   "protein": 20,
+   "kcal": 620,
+   "tags": [
+    "filling",
+    "balanced",
+    "highProtein"
+   ],
+   "course": "main",
+   "desc": "2 eggs in onion-tomato gravy"
+  },
+  {
+   "id": "d201",
+   "r": "r2",
+   "name": "Jain Dal Thali",
+   "price": 110,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 16,
+   "kcal": 600,
+   "tags": [
+    "balanced",
+    "filling",
+    "vegetables",
+    "healthy"
+   ],
+   "course": "main",
+   "desc": "Dal, lauki sabzi, 3 phulka, rice, kachumber (no onion-garlic)"
+  },
+  {
+   "id": "d202",
+   "r": "r2",
+   "name": "Jain Paneer Masala + 3 Phulka",
+   "price": 139,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 24,
+   "kcal": 680,
+   "tags": [
+    "highProtein",
+    "filling"
+   ],
+   "course": "main",
+   "desc": "Tomato-cashew gravy, no onion-garlic"
+  },
+  {
+   "id": "d203",
+   "r": "r2",
+   "name": "Moong Dal Chilla (2 pcs)",
+   "price": 79,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 14,
+   "kcal": 320,
+   "tags": [
+    "healthy",
+    "light",
+    "quick"
+   ],
+   "course": "main",
+   "desc": "With green chutney"
+  },
+  {
+   "id": "d204",
+   "r": "r2",
+   "name": "Sabudana Khichdi (no potato)",
+   "price": 89,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "peanut"
+   ],
+   "protein": 6,
+   "kcal": 450,
+   "tags": [
+    "light"
+   ],
+   "course": "main",
+   "desc": "Vrat-friendly, with peanuts"
+  },
+  {
+   "id": "d205",
+   "r": "r2",
+   "name": "Jain Pav Bhaji",
+   "price": 99,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 9,
+   "kcal": 560,
+   "tags": [
+    "spicy",
+    "filling"
+   ],
+   "course": "main",
+   "desc": "Raw-banana bhaji, buttered pav"
+  },
+  {
+   "id": "d206",
+   "r": "r2",
+   "name": "Moong Khichdi with Kadhi",
+   "price": 95,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 15,
+   "kcal": 520,
+   "tags": [
+    "comfort",
+    "light",
+    "balanced",
+    "healthy",
+    "warm"
+   ],
+   "course": "main",
+   "desc": "Soft khichdi, warm kadhi, ghee"
+  },
+  {
+   "id": "d207",
+   "r": "r2",
+   "name": "Makhana Roast (ghee)",
+   "price": 60,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 5,
+   "kcal": 180,
+   "tags": [
+    "studySnack",
+    "light",
+    "healthy"
+   ],
+   "course": "snack",
+   "desc": "Lightly salted fox nuts"
+  },
+  {
+   "id": "d208",
+   "r": "r2",
+   "name": "Palak Moong Khichdi",
+   "price": 99,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 15,
+   "kcal": 480,
+   "tags": [
+    "comfort",
+    "warm",
+    "ironRich",
+    "vegetables",
+    "healthy",
+    "balanced",
+    "light"
+   ],
+   "course": "main",
+   "desc": "Spinach, moong dal and rice, soft and warm"
+  },
+  {
+   "id": "d209",
+   "r": "r2",
+   "name": "Samak Rice Khichdi (vrat)",
+   "price": 89,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 6,
+   "kcal": 420,
+   "tags": [
+    "light",
+    "comfort",
+    "warm",
+    "vrat"
+   ],
+   "course": "main",
+   "desc": "Barnyard millet, ghee, jeera, sendha namak · no potato"
+  },
+  {
+   "id": "d210",
+   "r": "r2",
+   "name": "Rajgira Paratha + Curd",
+   "price": 99,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 11,
+   "kcal": 480,
+   "tags": [
+    "filling",
+    "vrat"
+   ],
+   "course": "main",
+   "desc": "Amaranth flour parathas (2), fresh curd"
+  },
+  {
+   "id": "d211",
+   "r": "r2",
+   "name": "Makhana Kheer",
+   "price": 69,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 7,
+   "kcal": 260,
+   "tags": [
+    "comfort",
+    "sweet",
+    "vrat"
+   ],
+   "course": "snack",
+   "desc": "Fox nuts slow-cooked in milk"
+  },
+  {
+   "id": "d301",
+   "r": "r3",
+   "name": "Paneer Tikka Wrap",
+   "price": 129,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 21,
+   "kcal": 520,
+   "tags": [
+    "highProtein",
+    "quick",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "Tandoori paneer, onion, mint mayo"
+  },
+  {
+   "id": "d302",
+   "r": "r3",
+   "name": "Jain Paneer Wrap",
+   "price": 129,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "protein": 20,
+   "kcal": 500,
+   "tags": [
+    "highProtein",
+    "quick"
+   ],
+   "course": "main",
+   "desc": "No onion, garlic or potato"
+  },
+  {
+   "id": "d303",
+   "r": "r3",
+   "name": "Egg Roll",
+   "price": 79,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg",
+    "gluten"
+   ],
+   "protein": 13,
+   "kcal": 420,
+   "tags": [
+    "quick",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "Kolkata-style, 1 egg"
+  },
+  {
+   "id": "d304",
+   "r": "r3",
+   "name": "Double Egg Chicken Roll",
+   "price": 119,
+   "diet": "nonveg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg",
+    "gluten"
+   ],
+   "protein": 24,
+   "kcal": 560,
+   "tags": [
+    "highProtein",
+    "filling",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "Chicken tikka, 2 eggs"
+  },
+  {
+   "id": "d305",
+   "r": "r3",
+   "name": "Veg Hummus Wrap",
+   "price": 109,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
+   "protein": 11,
+   "kcal": 430,
+   "tags": [
+    "healthy",
+    "vegetables",
+    "quick"
+   ],
+   "course": "main",
+   "desc": "Hummus, grilled veggies, onion"
+  },
+  {
+   "id": "d306",
+   "r": "r3",
+   "name": "Masala Fries",
+   "price": 69,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 3,
+   "kcal": 380,
+   "tags": [
+    "junk",
+    "fried",
+    "spicy"
+   ],
+   "course": "side",
+   "desc": "Peri-peri dusted"
+  },
+  {
+   "id": "d401",
+   "r": "r4",
+   "name": "Idli-Sambar (4 pcs)",
+   "price": 69,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 10,
+   "kcal": 340,
+   "tags": [
+    "healthy",
+    "light",
+    "quick"
+   ],
+   "course": "main",
+   "desc": "With coconut chutney"
+  },
+  {
+   "id": "d402",
+   "r": "r4",
+   "name": "Curd Rice",
+   "price": 69,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 8,
+   "kcal": 380,
+   "tags": [
+    "light",
+    "comfort"
+   ],
+   "course": "main",
+   "desc": "Tempered with mustard and curry leaves"
+  },
+  {
+   "id": "d403",
+   "r": "r4",
+   "name": "Masala Dosa",
+   "price": 89,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 8,
+   "kcal": 480,
+   "tags": [
+    "filling"
+   ],
+   "course": "main",
+   "desc": "Potato masala, sambar, chutney"
+  },
+  {
+   "id": "d404",
+   "r": "r4",
+   "name": "Pesarattu (moong dosa)",
+   "price": 89,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 15,
+   "kcal": 380,
+   "tags": [
+    "highProtein",
+    "healthy",
+    "quick"
+   ],
+   "course": "main",
+   "desc": "Green moong crepe, ginger chutney"
+  },
+  {
+   "id": "d405",
+   "r": "r4",
+   "name": "Lemon Rice",
+   "price": 65,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "peanut"
+   ],
+   "protein": 6,
+   "kcal": 420,
+   "tags": [
+    "quick"
+   ],
+   "course": "main",
+   "desc": "With peanuts and curry leaves"
+  },
+  {
+   "id": "d406",
+   "r": "r4",
+   "name": "Filter Coffee",
+   "price": 35,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 3,
+   "kcal": 90,
+   "tags": [
+    "studySnack",
+    "quick"
+   ],
+   "course": "drink",
+   "desc": ""
+  },
+  {
+   "id": "d407",
+   "r": "r4",
+   "name": "Egg Dosa",
+   "price": 79,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg"
+   ],
+   "protein": 14,
+   "kcal": 380,
+   "tags": [
+    "quick"
+   ],
+   "course": "main",
+   "desc": "Dosa with egg spread, chutney"
+  },
+  {
+   "id": "d501",
+   "r": "r5",
+   "name": "Chicken Biryani",
+   "price": 179,
+   "diet": "nonveg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 28,
+   "kcal": 780,
+   "tags": [
+    "filling",
+    "highProtein",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "Hyderabadi dum, with salan"
+  },
+  {
+   "id": "d502",
+   "r": "r5",
+   "name": "Egg Biryani",
+   "price": 139,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg",
+    "dairy"
+   ],
+   "protein": 18,
+   "kcal": 700,
+   "tags": [
+    "filling",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "2 eggs, fragrant rice"
+  },
+  {
+   "id": "d503",
+   "r": "r5",
+   "name": "Veg Dum Biryani",
+   "price": 129,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 10,
+   "kcal": 650,
+   "tags": [
+    "filling",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": "Mixed veg, fried onions"
+  },
+  {
+   "id": "d504",
+   "r": "r5",
+   "name": "Chicken Curry + Rice",
+   "price": 159,
+   "diet": "nonveg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 26,
+   "kcal": 680,
+   "tags": [
+    "highProtein",
+    "filling"
+   ],
+   "course": "main",
+   "desc": "Home-style curry"
+  },
+  {
+   "id": "d505",
+   "r": "r5",
+   "name": "Cucumber Raita",
+   "price": 35,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 3,
+   "kcal": 80,
+   "tags": [
+    "light"
+   ],
+   "course": "side",
+   "desc": ""
+  },
+  {
+   "id": "d601",
+   "r": "r6",
+   "name": "Paneer Power Salad Bowl",
+   "price": 149,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 24,
+   "kcal": 420,
+   "tags": [
+    "healthy",
+    "highProtein",
+    "vegetables",
+    "balanced"
+   ],
+   "course": "main",
+   "desc": "Grilled paneer, greens, capsicum, lemon dressing"
+  },
+  {
+   "id": "d609",
+   "r": "r6",
+   "name": "Egg White Protein Bowl",
+   "price": 159,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg"
+   ],
+   "protein": 32,
+   "kcal": 410,
+   "tags": [
+    "healthy",
+    "highProtein",
+    "vegetables",
+    "balanced"
+   ],
+   "course": "main",
+   "desc": "5 egg whites, quinoa, greens"
+  },
+  {
+   "id": "d602",
+   "r": "r6",
+   "name": "Chana Quinoa Bowl",
+   "price": 139,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 18,
+   "kcal": 460,
+   "tags": [
+    "healthy",
+    "highProtein",
+    "vegetables",
+    "balanced"
+   ],
+   "course": "main",
+   "desc": "Chickpeas, quinoa, cucumber, tomato"
+  },
+  {
+   "id": "d603",
+   "r": "r6",
+   "name": "Grilled Chicken Bowl",
+   "price": 179,
+   "diet": "nonveg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [],
+   "protein": 34,
+   "kcal": 480,
+   "tags": [
+    "healthy",
+    "highProtein",
+    "vegetables",
+    "balanced"
+   ],
+   "course": "main",
+   "desc": "Herb chicken, brown rice, veggies"
+  },
+  {
+   "id": "d604",
+   "r": "r6",
+   "name": "Seasonal Fruit Bowl",
+   "price": 79,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [],
+   "protein": 3,
+   "kcal": 210,
+   "tags": [
+    "healthy",
+    "light",
+    "studySnack",
+    "comfort"
+   ],
+   "course": "snack",
+   "desc": "Papaya, apple, pomegranate, banana"
+  },
+  {
+   "id": "d605",
+   "r": "r6",
+   "name": "Warm Tomato Soup",
+   "price": 79,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "gluten"
+   ],
+   "protein": 3,
+   "kcal": 150,
+   "tags": [
+    "comfort",
+    "light",
+    "warm",
+    "vegetables"
+   ],
+   "course": "side",
+   "desc": "With garlic croutons"
+  },
+  {
+   "id": "d606",
+   "r": "r6",
+   "name": "Sprouts Chaat",
+   "price": 69,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 12,
+   "kcal": 240,
+   "tags": [
+    "healthy",
+    "quick",
+    "vegetables"
+   ],
+   "course": "snack",
+   "desc": "Moong sprouts, onion, tomato, lemon"
+  },
+  {
+   "id": "d608",
+   "r": "r6",
+   "name": "Chamomile Tea",
+   "price": 49,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [],
+   "protein": 0,
+   "kcal": 5,
+   "tags": [
+    "comfort",
+    "warm",
+    "caffeineFree"
+   ],
+   "course": "drink",
+   "desc": "Caffeine-free, calming"
+  },
+  {
+   "id": "d607",
+   "r": "r6",
+   "name": "Banana Peanut Butter Smoothie",
+   "price": 99,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy",
+    "peanut"
+   ],
+   "protein": 14,
+   "kcal": 380,
+   "tags": [
+    "studySnack",
+    "filling"
+   ],
+   "course": "drink",
+   "desc": ""
+  },
+  {
+   "id": "d701",
+   "r": "r7",
+   "name": "Kanda Poha",
+   "price": 45,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "peanut"
+   ],
+   "protein": 6,
+   "kcal": 300,
+   "tags": [
+    "light",
+    "quick"
+   ],
+   "course": "main",
+   "desc": "Onion poha with peanuts"
+  },
+  {
+   "id": "d702",
+   "r": "r7",
+   "name": "Jain Poha (no onion)",
+   "price": 45,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "peanut"
+   ],
+   "protein": 6,
+   "kcal": 290,
+   "tags": [
+    "light",
+    "quick"
+   ],
+   "course": "main",
+   "desc": ""
+  },
+  {
+   "id": "d703",
+   "r": "r7",
+   "name": "Vegetable Upma",
+   "price": 49,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "gluten"
+   ],
+   "protein": 6,
+   "kcal": 320,
+   "tags": [
+    "light",
+    "quick",
+    "vegetables"
+   ],
+   "course": "main",
+   "desc": ""
+  },
+  {
+   "id": "d704",
+   "r": "r7",
+   "name": "Masala Chai",
+   "price": 20,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 2,
+   "kcal": 80,
+   "tags": [
+    "studySnack",
+    "quick",
+    "warm"
+   ],
+   "course": "drink",
+   "desc": "With ginger"
+  },
+  {
+   "id": "d705",
+   "r": "r7",
+   "name": "Elaichi Chai",
+   "price": 20,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 2,
+   "kcal": 80,
+   "tags": [
+    "studySnack",
+    "quick",
+    "warm",
+    "comfort"
+   ],
+   "course": "drink",
+   "desc": ""
+  },
+  {
+   "id": "d706",
+   "r": "r7",
+   "name": "Vada Pav",
+   "price": 30,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "gluten"
+   ],
+   "protein": 5,
+   "kcal": 290,
+   "tags": [
+    "junk",
+    "fried",
+    "quick",
+    "spicy"
+   ],
+   "course": "snack",
+   "desc": ""
+  },
+  {
+   "id": "d707",
+   "r": "r7",
+   "name": "Peanut Chikki (jaggery)",
+   "price": 25,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [
+    "peanut"
+   ],
+   "protein": 4,
+   "kcal": 150,
+   "tags": [
+    "studySnack",
+    "comfort",
+    "jaggery"
+   ],
+   "course": "snack",
+   "desc": ""
+  },
+  {
+   "id": "d708",
+   "r": "r7",
+   "name": "Gur Til Ladoo (2 pcs)",
+   "price": 40,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [
+    "sesame"
+   ],
+   "protein": 3,
+   "kcal": 180,
+   "tags": [
+    "comfort",
+    "jaggery",
+    "ironRich"
+   ],
+   "course": "snack",
+   "desc": "Jaggery and sesame"
+  },
+  {
+   "id": "d709",
+   "r": "r7",
+   "name": "Haldi Doodh",
+   "price": 45,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 6,
+   "kcal": 160,
+   "tags": [
+    "comfort",
+    "warm"
+   ],
+   "course": "drink",
+   "desc": "Warm turmeric milk"
+  },
+  {
+   "id": "d710",
+   "r": "r7",
+   "name": "Dates & Nuts Ladoo (2 pcs)",
+   "price": 50,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [
+    "tree nuts"
+   ],
+   "protein": 4,
+   "kcal": 220,
+   "tags": [
+    "comfort",
+    "ironRich",
+    "studySnack",
+    "sweet"
+   ],
+   "course": "snack",
+   "desc": "No added sugar, just dates"
+  },
+  {
+   "id": "d711",
+   "r": "r7",
+   "name": "Ginger Lemon Tea",
+   "price": 30,
+   "diet": "veg",
+   "jain": false,
+   "vegan": true,
+   "fasting": false,
+   "allergens": [],
+   "protein": 0,
+   "kcal": 20,
+   "tags": [
+    "comfort",
+    "warm",
+    "caffeineFree"
+   ],
+   "course": "drink",
+   "desc": "Herbal, no tea leaves"
+  },
+  {
+   "id": "d712",
+   "r": "r7",
+   "name": "Fruit Chaat (sendha namak)",
+   "price": 49,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [],
+   "protein": 2,
+   "kcal": 150,
+   "tags": [
+    "healthy",
+    "light",
+    "vrat"
+   ],
+   "course": "snack",
+   "desc": "Apple, papaya, banana, pomegranate"
+  },
+  {
+   "id": "d713",
+   "r": "r7",
+   "name": "Plain Chaas (sendha namak)",
+   "price": 25,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": true,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 3,
+   "kcal": 60,
+   "tags": [
+    "light",
+    "vrat"
+   ],
+   "course": "drink",
+   "desc": ""
+  },
+  {
+   "id": "d714",
+   "r": "r7",
+   "name": "Boiled Eggs (2) + Butter Toast",
+   "price": 49,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "protein": 15,
+   "kcal": 330,
+   "tags": [
+    "quick",
+    "highProtein",
+    "studySnack"
+   ],
+   "course": "snack",
+   "desc": ""
+  },
+  {
+   "id": "d801",
+   "r": "r8",
+   "name": "Masala Maggi",
+   "price": 59,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "gluten"
+   ],
+   "protein": 7,
+   "kcal": 400,
+   "tags": [
+    "junk",
+    "quick",
+    "lateNight",
+    "spicy"
+   ],
+   "course": "main",
+   "desc": ""
+  },
+  {
+   "id": "d802",
+   "r": "r8",
+   "name": "Cheese Maggi",
+   "price": 79,
+   "diet": "veg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "protein": 10,
+   "kcal": 480,
+   "tags": [
+    "junk",
+    "quick",
+    "lateNight"
+   ],
+   "course": "main",
+   "desc": ""
+  },
+  {
+   "id": "d803",
+   "r": "r8",
+   "name": "Egg Bhurji Pav",
+   "price": 79,
+   "diet": "egg",
+   "jain": false,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "protein": 15,
+   "kcal": 450,
+   "tags": [
+    "lateNight",
+    "quick",
+    "filling"
+   ],
+   "course": "main",
+   "desc": ""
+  },
+  {
+   "id": "d804",
+   "r": "r8",
+   "name": "Roasted Makhana Mix",
+   "price": 55,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [],
+   "protein": 5,
+   "kcal": 170,
+   "tags": [
+    "studySnack",
+    "lateNight",
+    "light",
+    "healthy"
+   ],
+   "course": "snack",
+   "desc": ""
+  },
+  {
+   "id": "d805",
+   "r": "r8",
+   "name": "Hot Chocolate",
+   "price": 69,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy"
+   ],
+   "protein": 7,
+   "kcal": 260,
+   "tags": [
+    "lateNight",
+    "comfort",
+    "studySnack",
+    "warm"
+   ],
+   "course": "drink",
+   "desc": ""
+  },
+  {
+   "id": "d806",
+   "r": "r8",
+   "name": "Dark Chocolate Bar (55%)",
+   "price": 60,
+   "diet": "veg",
+   "jain": true,
+   "vegan": false,
+   "fasting": false,
+   "allergens": [
+    "dairy",
+    "soy"
+   ],
+   "protein": 3,
+   "kcal": 230,
+   "tags": [
+    "comfort",
+    "studySnack",
+    "lateNight",
+    "ironRich",
+    "sweet"
+   ],
+   "course": "snack",
+   "desc": ""
+  },
+  {
+   "id": "d807",
+   "r": "r8",
+   "name": "Dry Fruit Trail Mix",
+   "price": 89,
+   "diet": "veg",
+   "jain": true,
+   "vegan": true,
+   "fasting": true,
+   "allergens": [
+    "tree nuts"
+   ],
+   "protein": 8,
+   "kcal": 300,
+   "tags": [
+    "studySnack",
+    "healthy",
+    "lateNight",
+    "ironRich"
+   ],
+   "course": "snack",
+   "desc": ""
+  }
+ ],
+ "care_items": [
+  {
+   "id": "c1",
+   "r": "care",
+   "kind": "care",
+   "cat": "pads",
+   "name": "Sanitary Pads · Regular (8)",
+   "price": 99,
+   "desc": "Soft cotton feel, with wings · light–medium flow"
+  },
+  {
+   "id": "c2",
+   "r": "care",
+   "kind": "care",
+   "cat": "pads",
+   "name": "Sanitary Pads · XL (7)",
+   "price": 119,
+   "desc": "Longer, for heavier days"
+  },
+  {
+   "id": "c7",
+   "r": "care",
+   "kind": "care",
+   "cat": "pads",
+   "name": "Overnight Pads · XXL (6)",
+   "price": 129,
+   "desc": "Extra length and wide back for nights"
+  },
+  {
+   "id": "c8",
+   "r": "care",
+   "kind": "care",
+   "cat": "pads",
+   "name": "Organic Cotton Pads (10)",
+   "price": 179,
+   "desc": "Fragrance-free, for sensitive skin"
+  },
+  {
+   "id": "c3",
+   "r": "care",
+   "kind": "care",
+   "cat": "pads",
+   "name": "Panty Liners (20)",
+   "price": 89,
+   "desc": "Daily, breathable · spotting and last days"
+  },
+  {
+   "id": "c9",
+   "r": "care",
+   "kind": "care",
+   "cat": "tampons",
+   "name": "Tampons · Regular (10)",
+   "price": 149,
+   "desc": "With applicator · change every 4–8 hours"
+  },
+  {
+   "id": "c10",
+   "r": "care",
+   "kind": "care",
+   "cat": "tampons",
+   "name": "Tampons · Super (10)",
+   "price": 169,
+   "desc": "For heavier flow · change every 4–8 hours"
+  },
+  {
+   "id": "c6",
+   "r": "care",
+   "kind": "care",
+   "cat": "cups",
+   "name": "Menstrual Cup · Small",
+   "price": 349,
+   "desc": "Medical-grade silicone · usually under 25 or lighter flow"
+  },
+  {
+   "id": "c11",
+   "r": "care",
+   "kind": "care",
+   "cat": "cups",
+   "name": "Menstrual Cup · Medium",
+   "price": 349,
+   "desc": "Medical-grade silicone · usually heavier flow · size guide inside"
+  },
+  {
+   "id": "c12",
+   "r": "care",
+   "kind": "care",
+   "cat": "underwear",
+   "name": "Period Underwear · M",
+   "price": 399,
+   "desc": "Reusable, absorbs about 2 pads · washable"
+  },
+  {
+   "id": "c4",
+   "r": "care",
+   "kind": "care",
+   "cat": "warmth",
+   "name": "Reusable Gel Heat Pack",
+   "price": 149,
+   "desc": "Microwave-safe, soft cover · for warmth on tummy or back"
+  },
+  {
+   "id": "c5",
+   "r": "care",
+   "kind": "care",
+   "cat": "warmth",
+   "name": "Hot Water Bag",
+   "price": 179,
+   "desc": "1.5 L with fleece cover"
+  },
+  {
+   "id": "c13",
+   "r": "care",
+   "kind": "care",
+   "cat": "hygiene",
+   "name": "Intimate Wipes (10)",
+   "price": 79,
+   "desc": "pH-balanced, fragrance-free"
+  },
+  {
+   "id": "c14",
+   "r": "care",
+   "kind": "care",
+   "cat": "hygiene",
+   "name": "Disposal Bags (20)",
+   "price": 49,
+   "desc": "Opaque, for hostel bathrooms"
+  },
+  {
+   "id": "b1",
+   "r": "care",
+   "kind": "bundle",
+   "diet": "veg",
+   "name": "Comfort Bundle",
+   "price": 199,
+   "worth": 403,
+   "contents": [
+    "Sanitary pads · Regular (8)",
+    "Warm moong khichdi with kadhi",
+    "Dark chocolate bar",
+    "Reusable gel heat pack"
+   ],
+   "jain": true,
+   "allergens": [
+    "dairy",
+    "soy"
+   ],
+   "desc": "Everything for a slow, cosy evening",
+   "emoji": "🧸"
+  },
+  {
+   "id": "b2",
+   "r": "care",
+   "kind": "bundle",
+   "diet": "veg",
+   "name": "Warm Meal Bundle",
+   "price": 149,
+   "worth": 227,
+   "contents": [
+    "Palak moong khichdi (spinach: a source of iron)",
+    "Seasonal fruit bowl (vitamin C)",
+    "Chamomile tea (caffeine-free)"
+   ],
+   "jain": true,
+   "allergens": [
+    "dairy"
+   ],
+   "desc": "A warm, iron-rich dinner",
+   "emoji": "🍲"
+  },
+  {
+   "id": "b4",
+   "r": "care",
+   "kind": "bundle",
+   "diet": "veg",
+   "name": "Cramp Comfort Kit",
+   "price": 229,
+   "worth": 268,
+   "contents": [
+    "Reusable gel heat pack",
+    "Warm tomato soup",
+    "Gur til ladoo (2 pcs)"
+   ],
+   "jain": false,
+   "vegan": true,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
+   "desc": "Warmth + something sweet",
+   "emoji": "🔥"
+  },
+  {
+   "id": "b5",
+   "r": "care",
+   "kind": "bundle",
+   "diet": "veg",
+   "name": "Overnight Kit",
+   "price": 199,
+   "worth": 247,
+   "contents": [
+    "Overnight pads · XXL (6)",
+    "Disposal bags (20)",
+    "Hot chocolate"
+   ],
+   "jain": true,
+   "allergens": [
+    "dairy"
+   ],
+   "desc": "For heavy-flow nights",
+   "emoji": "🌙"
+  },
+  {
+   "id": "b3",
+   "r": "care",
+   "kind": "bundle",
+   "diet": "veg",
+   "name": "Restock Bundle",
+   "price": 179,
+   "worth": 248,
+   "contents": [
+    "Sanitary pads · XL (7)",
+    "Panty liners (20)",
+    "Gur til ladoo (2 pcs)"
+   ],
+   "jain": true,
+   "allergens": [
+    "sesame"
+   ],
+   "desc": "Top up before your next cycle",
+   "emoji": "🛍️"
+  }
+ ],
+ "coupons": [
+  {
+   "code": "CAMPUS20",
+   "type": "percent",
+   "value": 20,
+   "maxDiscount": 40,
+   "minOrder": 100,
+   "studentOnly": true,
+   "title": "20% off up to ₹40",
+   "note": "Verified students only · min ₹100"
+  },
+  {
+   "code": "FLAT30",
+   "type": "flat",
+   "value": 30,
+   "minOrder": 149,
+   "title": "Flat ₹30 off",
+   "note": "On orders above ₹149"
+  },
+  {
+   "code": "FREEDEL",
+   "type": "freeDelivery",
+   "minOrder": 99,
+   "title": "Free delivery",
+   "note": "On orders above ₹99"
+  },
+  {
+   "code": "SAVE15",
+   "type": "percent",
+   "value": 15,
+   "maxDiscount": 60,
+   "minOrder": 199,
+   "title": "15% off up to ₹60",
+   "note": "On orders above ₹199"
+  },
+  {
+   "code": "GREEN25",
+   "type": "percent",
+   "value": 25,
+   "maxDiscount": 50,
+   "minOrder": 120,
+   "restaurantId": "r6",
+   "title": "25% off up to ₹50 at Green Bowl Co.",
+   "note": "Green Bowl Co. only · min ₹120"
+  }
+ ],
+ "diets": [
+  {
+   "id": "veg",
+   "label": "Vegetarian",
+   "short": "Veg"
+  },
+  {
+   "id": "egg",
+   "label": "Eggitarian (veg + egg)",
+   "short": "Egg"
+  },
+  {
+   "id": "nonveg",
+   "label": "Non-vegetarian",
+   "short": "Non-veg"
+  },
+  {
+   "id": "jain",
+   "label": "Jain",
+   "short": "Jain"
+  },
+  {
+   "id": "vegan",
+   "label": "Vegan",
+   "short": "Vegan"
+  }
+ ],
+ "allergens": [
+  "peanut",
+  "dairy",
+  "gluten",
+  "egg",
+  "soy",
+  "sesame",
+  "tree nuts"
+ ],
+ "fasts": [
+  {
+   "id": "mon",
+   "label": "Monday fast",
+   "weekday": 1
+  },
+  {
+   "id": "thu",
+   "label": "Thursday fast",
+   "weekday": 4
+  },
+  {
+   "id": "sat",
+   "label": "Saturday fast",
+   "weekday": 6
+  },
+  {
+   "id": "ekadashi",
+   "label": "Ekadashi"
+  },
+  {
+   "id": "navratri",
+   "label": "Navratri"
+  }
+ ],
+ "blocks": [
+  "Hostel A",
+  "Hostel B",
+  "Hostel C",
+  "Girls Hostel 1",
+  "Sunrise PG (Block D)",
+  "Green Park PG"
+ ],
+ "mess_tiers": [
+  {
+   "id": "basic",
+   "perDay": 90,
+   "label": "Basic",
+   "includes": "Dal, sabzi, 4 roti, rice",
+   "orderingCostPerDay": 190
+  },
+  {
+   "id": "standard",
+   "perDay": 120,
+   "label": "Standard",
+   "includes": "Basic + salad, curd and papad",
+   "orderingCostPerDay": 240
+  },
+  {
+   "id": "premium",
+   "perDay": 150,
+   "label": "Premium",
+   "includes": "Standard + paneer/protein dish, sweet and fruit",
+   "orderingCostPerDay": 290
+  }
+ ],
+ "mess_menu": {
+  "veg": {
+   "lunch": [
+    "Rajma chawal, jeera aloo",
+    "Chole, rice, bhindi",
+    "Dal makhani, rice, mix veg",
+    "Kadhi pakoda, rice, aloo-matar",
+    "Sambar rice, beans poriyal",
+    "Palak dal, roti, gobi",
+    "Veg pulao, raita, dal fry",
+    "Lobia curry, rice, lauki",
+    "Moong dal, roti, bhindi fry",
+    "Chana dal, rice, tinda",
+    "Veg khichdi, kadhi, papad"
+   ],
+   "dinner": [
+    "Paneer bhurji, roti, dal",
+    "Mix veg, roti, dal tadka",
+    "Aloo-gobi, roti, masoor dal",
+    "Malai kofta, roti, rice",
+    "Veg biryani, raita",
+    "Baingan bharta, roti, dal",
+    "Soya chunk curry, roti, rice",
+    "Matar paneer, roti, dal",
+    "Chole, roti, rice",
+    "Methi aloo, roti, dal",
+    "Kadai veg, paratha, dal"
+   ]
+  },
+  "nonveg": {
+   "lunch": [
+    "Chicken curry, rice, salad",
+    "Rajma chawal, jeera aloo",
+    "Egg curry, rice, beans",
+    "Dal makhani, rice, mix veg",
+    "Fish curry, rice, cabbage",
+    "Chole, rice, bhindi",
+    "Chicken pulao, raita",
+    "Kadhi, rice, aloo-matar",
+    "Egg bhurji, roti, dal",
+    "Sambar rice, poriyal",
+    "Keema matar, roti, rice"
+   ],
+   "dinner": [
+    "Chicken biryani, raita",
+    "Paneer bhurji, roti, dal",
+    "Egg masala, roti, rice",
+    "Mix veg, roti, dal tadka",
+    "Butter chicken, roti",
+    "Aloo-gobi, roti, masoor dal",
+    "Chicken do pyaza, roti",
+    "Matar paneer, roti, dal",
+    "Egg fried rice, manchurian",
+    "Chole, roti, rice",
+    "Chicken stew, appam"
+   ]
+  },
+  "jain": {
+   "lunch": [
+    "Jain dal, rice, lauki sabzi",
+    "Gatte ki sabzi, roti, rice",
+    "Moong dal, jeera rice, tinda",
+    "Kadhi, rice, capsicum besan",
+    "Jain rajma (no onion), rice",
+    "Toor dal, rice, cabbage",
+    "Paneer tomato sabzi, roti",
+    "Masoor dal, rice, bhindi",
+    "Chana dal, roti, turai",
+    "Moong khichdi, kadhi, papad",
+    "Dal dhokli, salad"
+   ],
+   "dinner": [
+    "Jain paneer masala, phulka",
+    "Methi thepla, curd, chhundo",
+    "Mixed dal, roti, parwal",
+    "Jain pav bhaji (raw banana)",
+    "Lauki chana dal, phulka",
+    "Paneer bhurji (no onion), roti",
+    "Kadhi khichdi, papad",
+    "Cabbage-peas, roti, dal",
+    "Rajma (Jain), rice",
+    "Capsicum paneer, phulka",
+    "Jain veg pulao, kadhi"
+   ]
+  }
+ },
+ "mess_slots": {
+  "lunch": [
+   "12:30 – 1:00 PM",
+   "1:00 – 1:30 PM",
+   "1:30 – 2:00 PM"
+  ],
+  "dinner": [
+   "7:30 – 8:00 PM",
+   "8:00 – 8:30 PM",
+   "8:30 – 9:00 PM"
+  ]
+ },
+ "rewards_config": {
+  "rupeesPerPoint": 10,
+  "pointsPerRupee": 10,
+  "unlockAfterOrders": 5,
+  "healthyStreakDays": 5,
+  "healthyStreakBonus": 50,
+  "messRenewalBonus": 100,
+  "orderTogetherHostBonus": 15
+ },
+ "sample_meals": [
+  {
+   "dayAgo": 6,
+   "name": "Mess lunch · Dal, lauki sabzi, rice",
+   "source": "Mess",
+   "protein": 16,
+   "veg": true,
+   "junk": false,
+   "balanced": true
+  },
+  {
+   "dayAgo": 6,
+   "name": "Mess dinner · Mixed dal, roti, parwal",
+   "source": "Mess",
+   "protein": 15,
+   "veg": true,
+   "junk": false,
+   "balanced": true
+  },
+  {
+   "dayAgo": 5,
+   "name": "Mess lunch · Gatte, roti, rice",
+   "source": "Mess",
+   "protein": 13,
+   "veg": true,
+   "junk": false,
+   "balanced": true
+  },
+  {
+   "dayAgo": 5,
+   "name": "Masala Maggi (late night)",
+   "source": "Order",
+   "protein": 7,
+   "veg": false,
+   "junk": true,
+   "balanced": false
+  },
+  {
+   "dayAgo": 4,
+   "name": "Mess lunch · Moong dal, jeera rice, tinda",
+   "source": "Mess",
+   "protein": 15,
+   "veg": true,
+   "junk": false,
+   "balanced": true
+  },
+  {
+   "dayAgo": 4,
+   "name": "Jain Paneer Wrap",
+   "source": "Order",
+   "protein": 20,
+   "veg": false,
+   "junk": false,
+   "balanced": false,
+   "sampleOrderId": "s1"
+  },
+  {
+   "dayAgo": 3,
+   "name": "Jain Poha + Elaichi Chai",
+   "source": "Order",
+   "protein": 8,
+   "veg": false,
+   "junk": false,
+   "balanced": false,
+   "sampleOrderId": "s2"
+  },
+  {
+   "dayAgo": 3,
+   "name": "Canteen samosa ×2",
+   "source": "Canteen",
+   "protein": 6,
+   "veg": false,
+   "junk": true,
+   "balanced": false
+  },
+  {
+   "dayAgo": 2,
+   "name": "Curd rice",
+   "source": "Canteen",
+   "protein": 8,
+   "veg": false,
+   "junk": false,
+   "balanced": false
+  },
+  {
+   "dayAgo": 2,
+   "name": "Cheese Maggi (late night)",
+   "source": "Canteen",
+   "protein": 10,
+   "veg": false,
+   "junk": true,
+   "balanced": false
+  },
+  {
+   "dayAgo": 1,
+   "name": "Makhana + Hot chocolate",
+   "source": "Canteen",
+   "protein": 10,
+   "veg": false,
+   "junk": false,
+   "balanced": false
+  },
+  {
+   "dayAgo": 1,
+   "name": "Jain Pav Bhaji",
+   "source": "Canteen",
+   "protein": 9,
+   "veg": false,
+   "junk": true,
+   "balanced": false
+  }
+ ]
+}

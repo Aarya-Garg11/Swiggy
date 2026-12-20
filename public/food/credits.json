@@ -1,0 +1,359 @@
+{
+ "thali": {
+  "file": "Vegetarian_Curry.jpeg",
+  "article": "Thali",
+  "author": "GracinhaMarco Abundo",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_Curry.jpeg"
+ },
+ "rajma": {
+  "file": "Rajma_Masala_(32081557778).jpg",
+  "article": "Rajma",
+  "author": "Gaurav Nemade",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rajma_Masala_(32081557778).jpg"
+ },
+ "paneer": {
+  "file": "Paneer_Makhani_Veggie.jpeg",
+  "article": "Paneer makhani",
+  "author": "Charvi Kakwani",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Paneer_Makhani_Veggie.jpeg"
+ },
+ "chole": {
+  "file": "Chole_Bhature_from_Nagpur.JPG",
+  "article": "Chole bhature",
+  "author": "Dheerajk88",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_from_Nagpur.JPG"
+ },
+ "paratha": {
+  "file": "Triangle_paratha_(cropped).JPG",
+  "article": "Paratha",
+  "author": "Nithyasrm",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Triangle_paratha_(cropped).JPG"
+ },
+ "sabudanavada": {
+  "file": "Sabudana_vada.JPG",
+  "article": "Sabudana vada",
+  "author": "Archana Joshi",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sabudana_vada.JPG"
+ },
+ "pavbhaji": {
+  "file": "Bambayya_Pav_bhaji.jpg",
+  "article": "Pav bhaji",
+  "author": "Rupali Banarase",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bambayya_Pav_bhaji.jpg"
+ },
+ "khichdi": {
+  "file": "Dall_Khichdi.jpg",
+  "article": "Khichdi",
+  "author": "Rpande",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+ },
+ "kheer": {
+  "file": "Kheer.jpg",
+  "article": "Kheer",
+  "author": "stu spivack",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kheer.jpg"
+ },
+ "roll": {
+  "file": "Kolkata_Rolls.jpg",
+  "article": "Kathi roll",
+  "author": "Satyajit Dhawale (Satyajit888)",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg"
+ },
+ "wrap": {
+  "file": "Smoked_chicken_and_avocado_wrap.jpg",
+  "article": "Wrap (food)",
+  "author": "Takeaway",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg"
+ },
+ "fries": {
+  "file": "French_Fries.JPG",
+  "article": "French fries",
+  "author": "StockSnap",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG"
+ },
+ "idli": {
+  "file": "Idli_Sambar.JPG",
+  "article": "Idli",
+  "author": "Soumya dey at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Idli_Sambar.JPG"
+ },
+ "curdrice": {
+  "file": "Curd_Rice.jpg",
+  "article": "Curd rice",
+  "author": "Sudharshan Shanmugasundaram",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Curd_Rice.jpg"
+ },
+ "dosa": {
+  "file": "Masala_Dosa_2023.jpg",
+  "article": "Masala dosa",
+  "author": "Yakshitha",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+ },
+ "pesarattu": {
+  "file": "Pesarattu.jpg",
+  "article": "Pesarattu",
+  "author": "Ryallabandi at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pesarattu.jpg"
+ },
+ "lemonrice": {
+  "file": "Chitranna_and_Payasa.jpg",
+  "article": "Chitranna",
+  "author": "Radhikapavan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chitranna_and_Payasa.jpg"
+ },
+ "coffee": {
+  "file": "Filter_kaapi.JPG",
+  "article": "Indian filter coffee",
+  "author": "Vallari.a",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Filter_kaapi.JPG"
+ },
+ "biryani": {
+  "file": "Hyderabadi_Chicken_Biryani.jpg",
+  "article": "Hyderabadi biryani",
+  "author": "Garrett Ziegler from New York, United States",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg"
+ },
+ "vegbiryani": {
+  "file": "\"Hyderabadi_Dum_Biryani\".jpg",
+  "article": "Biryani",
+  "author": "Mahi Tatavarty",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg"
+ },
+ "raita": {
+  "file": "Cucumber-raita.jpg",
+  "article": "Raita",
+  "author": "Sonia Goyal",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cucumber-raita.jpg"
+ },
+ "salad": {
+  "file": "Salad_platter.jpg",
+  "article": "Salad",
+  "author": "fir0002  flagstaffotos [at] gmail.com\n\t\tCanon 20D + Canon 17-40mm f/4 L",
+  "license": "GFDL 1.2",
+  "source": "https://commons.wikimedia.org/wiki/File:Salad_platter.jpg"
+ },
+ "bowl": {
+  "file": "BuddhaBowlLot.jpg",
+  "article": "Buddha bowl",
+  "author": "PizzaMan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg"
+ },
+ "fruitbowl": {
+  "file": "Fruktsallad_(Fruit_salad).jpg",
+  "article": "Fruit salad",
+  "author": "dnm",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg"
+ },
+ "soup": {
+  "file": "Tomato_soup,_plant-based_(44040252791).jpg",
+  "article": "Tomato soup",
+  "author": "Ella Olsson from Stockholm, Sweden",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomato_soup,_plant-based_(44040252791).jpg"
+ },
+ "chaat": {
+  "file": "Dahi_puri,_Doi_phuchka.jpg",
+  "article": "Chaat",
+  "author": "Rupamdas75",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dahi_puri,_Doi_phuchka.jpg"
+ },
+ "smoothie": {
+  "file": "Kiwi_Smoothie.jpg",
+  "article": "Smoothie",
+  "author": "rawpixel.com",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kiwi_Smoothie.jpg"
+ },
+ "upma": {
+  "file": "A_photo_of_Upma.jpg",
+  "article": "Upma",
+  "author": "Thamizhpparithi Maari",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"
+ },
+ "chai": {
+  "file": "Chai_In_Sakora.jpg",
+  "article": "Masala chai",
+  "author": "Dadhichbittu007",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"
+ },
+ "vadapav": {
+  "file": "Vada_Pav-Indian_street_food.JPG",
+  "article": "Vada pav",
+  "author": "Rutvi Mistry",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG"
+ },
+ "chikki": {
+  "file": "Peanut_Chikki.JPG",
+  "article": "Chikki",
+  "author": "Zeel Patel",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Peanut_Chikki.JPG"
+ },
+ "ladoo": {
+  "file": "Laddu_Sweet.JPG",
+  "article": "Laddu",
+  "author": "Nandhinikandhasamy",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG"
+ },
+ "gingertea": {
+  "file": "Ginger_tea.jpg",
+  "article": "Ginger tea",
+  "author": "congerdesign",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ginger_tea.jpg"
+ },
+ "chaas": {
+  "file": "Mint_lassi.jpg",
+  "article": "Chaas",
+  "author": "Nitin",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mint_lassi.jpg"
+ },
+ "eggs": {
+  "file": "Soft-boiled-egg.jpg",
+  "article": "Boiled egg",
+  "author": "Amin",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Soft-boiled-egg.jpg"
+ },
+ "maggi": {
+  "file": "Mama_instant_noodle_block.jpg",
+  "article": "Instant noodles",
+  "author": "Takeaway",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mama_instant_noodle_block.jpg"
+ },
+ "bhurji": {
+  "file": "Spicy_egg_bhurji_@_the_eggfactory.jpg",
+  "article": "Egg bhurji",
+  "author": "Praveen from Bangalore, India",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spicy_egg_bhurji_@_the_eggfactory.jpg"
+ },
+ "hotchoc": {
+  "file": "After_The_St._Patrick's_Parade_Late_Lunch_@_Lemon,_Dawson_Street,_Dublin,_Rep._Of_Ireland_A_Fine_Tradition!_(6992614913).jpg",
+  "article": "Hot chocolate",
+  "author": "|| UggBoy♥UggGirl || PHOTO || WORLD || TRAVEL ||",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:After_The_St._Patrick%27s_Parade_Late_Lunch_@_Lemon,_Dawson_Street,_Dublin,_Rep._Of_Ireland_A_Fine_Tradition!_(6992614913).jpg"
+ },
+ "chocolate": {
+  "file": "Green_and_Black's_dark_chocolate_bar_2.jpg",
+  "article": "Dark chocolate",
+  "author": "Mx. Granger",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg"
+ },
+ "trailmix": {
+  "file": "2021-05-15_04_45_03_A_sample_of_Kirkland_Trail_Mix_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+  "article": "Trail mix",
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021-05-15_04_45_03_A_sample_of_Kirkland_Trail_Mix_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
+ },
+ "gujarati": {
+  "file": "Gujarat_Thali.JPG",
+  "article": "Gujarati Thali",
+  "author": "Kamlevikram",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gujarat_Thali.JPG"
+ },
+ "eggroll": {
+  "file": "Kolkata_Rolls.jpg",
+  "article": "Kathi roll",
+  "author": "Satyajit Dhawale (Satyajit888)",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg"
+ },
+ "eggdosa": {
+  "file": "Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg",
+  "article": "Dosa (food)",
+  "author": "Vee Satayamas from Bangkok, Thailand",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg"
+ },
+ "chickencurry": {
+  "file": "Butter_Chicken_&_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+  "article": "Butter chicken",
+  "author": "Yuvraj Singh 97",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+ },
+ "tea": {
+  "file": "Hibiscus_Delight_tisane.jpg",
+  "article": "Herbal tea",
+  "author": "Violette79 from Brooklyn, NY, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_Delight_tisane.jpg"
+ },
+ "makhana": {
+  "file": "Roasted Makhana (Foxnut).jpg",
+  "article": "Wikimedia Commons",
+  "author": "Salil Kumar Mukherjee",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_Makhana_(Foxnut).jpg"
+ },
+ "chilla": {
+  "file": "Chilla besan.JPG",
+  "article": "Wikimedia Commons",
+  "author": "Kamalsahansi",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chilla_besan.JPG"
+ },
+ "sabudanakhichdi": {
+  "file": "Yummy Sabudana Khichdi.jpg",
+  "article": "Wikimedia Commons",
+  "author": "Nami Verma",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yummy_Sabudana_Khichdi.jpg"
+ },
+ "dal": {
+  "file": "Dal Fry masala.jpg",
+  "article": "Wikimedia Commons",
+  "author": "Mrudit161187",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dal_Fry_masala.jpg"
+ },
+ "eggcurry": {
+  "file": "Spicy Anda Curry.jpg",
+  "article": "Wikimedia Commons",
+  "author": "https://onlybestrecipes.com/egg-curry-recipeegg-curry-recipe/",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spicy_Anda_Curry.jpg"
+ },
+ "poha": {
+  "file": "Poha with tomato sause.jpg",
+  "article": "Wikimedia Commons",
+  "author": "Mrsagar105",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Poha_with_tomato_sause.jpg"
+ }
+}

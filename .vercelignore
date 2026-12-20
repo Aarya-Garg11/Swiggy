@@ -1,0 +1,6 @@
+# The site is frontend-only; never upload the Python backend or its .env
+backend
+node_modules
+dist
+.env
+.env.*
