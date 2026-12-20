@@ -379,7 +379,7 @@ function FeatureTiles({ score }) {
     { key: 'ai', label: 'AI Picks', sub: 'Meals in budget', icon: Sparkles, tone: 'bg-orange-100 text-orange-700' },
     { key: 'together', label: 'Order Together', sub: nearby ? `${Math.min(5, nearby)} open nearby` : 'Split delivery', icon: Users, tone: 'bg-sky-100 text-sky-700' },
     { key: 'mess', label: 'Mess', sub: state.mess ? 'Plan active' : 'From ₹90/day', icon: CalendarDays, tone: 'bg-lime-100 text-lime-800' },
-    { key: 'nutrition', label: 'Nutrition', sub: `Score ${score.overall}/100`, icon: HeartPulse, tone: 'bg-rose-100 text-rose-700' },
+    { key: 'nutrition', label: 'Nutrition', sub: score.empty ? 'Starts with 1st order' : `Score ${score.overall}/100`, icon: HeartPulse, tone: 'bg-rose-100 text-rose-700' },
     { key: 'rewards', label: 'Rewards', sub: `${state.points.balance} points`, icon: Gift, tone: 'bg-violet-100 text-violet-700' },
     ...(p.comfortCare ? [{ key: 'comfort', label: 'Period Pantry', sub: cyc && !cyc.invalid && !cyc.onPeriod ? `~${cyc.daysToNext} days to go` : 'Only you see this', icon: Flower2, tone: 'bg-pink-100 text-pink-600' }] : []),
   ]

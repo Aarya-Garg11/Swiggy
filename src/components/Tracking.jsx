@@ -36,14 +36,14 @@ export function LiveMap({ order, track, block }) {
         {['M0 96 H320', 'M0 50 H320', 'M44 0 V180', 'M164 0 V180', 'M0 142 H160', 'M276 0 V96'].map((d) => <path key={d} d={d} stroke="#fff" strokeWidth="9" fill="none" />)}
         {/* route: grey ahead, orange done */}
         <path d={path} stroke="#9CA3AF" strokeWidth="3" strokeDasharray="5 5" fill="none" strokeLinecap="round" />
-        <path d={path} pathLength="1" stroke="#FC8019" strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray={`${track.progress} 1`} style={{ transition: 'stroke-dasharray 1s linear' }} />
+        <path d={path} pathLength="1" stroke="#FF5200" strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray={`${track.progress} 1`} style={{ transition: 'stroke-dasharray 1s linear' }} />
         {/* restaurant + hostel pins */}
         <g transform="translate(44 142)"><circle r="13" fill="#fff" stroke="#111827" strokeWidth="1.5" /><text textAnchor="middle" dy="5" fontSize="14">{order.discreet ? '🛍️' : r.emoji}</text></g>
         <g transform="translate(276 50)"><circle r="13" fill="#111827" /><text textAnchor="middle" dy="5" fontSize="14">🏠</text></g>
         {showRider && (
           <g style={{ transform: `translate(${x}px, ${y}px)`, transition: 'transform 1s linear' }}>
-            <circle r="15" fill="#FC8019" opacity="0.25"><animate attributeName="r" values="12;18;12" dur="2s" repeatCount="indefinite" /></circle>
-            <circle r="11" fill="#FC8019" stroke="#fff" strokeWidth="2" /><text textAnchor="middle" dy="4.5" fontSize="12">🛵</text>
+            <circle r="15" fill="#FF5200" opacity="0.25"><animate attributeName="r" values="12;18;12" dur="2s" repeatCount="indefinite" /></circle>
+            <circle r="11" fill="#FF5200" stroke="#fff" strokeWidth="2" /><text textAnchor="middle" dy="4.5" fontSize="12">🛵</text>
           </g>
         )}
       </svg>

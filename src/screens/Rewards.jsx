@@ -78,9 +78,10 @@ export default function Rewards() {
 
       <SectionTitle>History</SectionTitle>
       <Card className="max-h-96 divide-y divide-gray-100 overflow-y-auto">
+        {!state.points.history.length && <p className="p-5 text-center text-sm text-gray-600">No points yet. You'll earn them on your first order.</p>}
         {state.points.history.map((h) => (
           <div key={h.id} className="flex items-center justify-between gap-3 p-3">
-            <div className="min-w-0"><div className="truncate text-sm font-semibold text-gray-900">{h.label}</div><div className="text-xs text-gray-600">{new Date(h.at).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}{h.sample && ' · sample'}</div></div>
+            <div className="min-w-0"><div className="truncate text-sm font-semibold text-gray-900">{h.label}</div><div className="text-xs text-gray-600">{new Date(h.at).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div></div>
             <span className={cx('shrink-0 font-bold', h.delta >= 0 ? 'text-green-700' : 'text-red-700')}>{h.delta >= 0 ? '+' : ''}{h.delta}</span>
           </div>
         ))}

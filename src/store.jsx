@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react'
-import { DEFAULT_REWARDS_CONFIG, sampleOrders, sampleNearbyGroups, sampleRescueDeals, sourceById, itemById, RESCUE_DELIVERY } from './data/mock.js'
+import { DEFAULT_REWARDS_CONFIG, sampleNearbyGroups, sampleRescueDeals, sourceById, itemById, RESCUE_DELIVERY } from './data/mock.js'
 import { fastingToday } from './lib/safety.js'
 import { DEFAULT_ADDRESS } from './data/places.js'
 import { splitFee, pointsForOrder, rescuePrice } from './lib/pricing.js'
@@ -14,15 +14,9 @@ export function weekStart(now = Date.now()) {
   return d.getTime() - offset * DAY
 }
 
+/** A brand-new account: nothing ordered, nothing spent, no points. */
 function freshState() {
   const now = Date.now()
-  const ws = weekStart(now)
-  // Sample history at realistic meal times (1:15 PM lunch, 8:30 PM dinner), inside this week and in the past.
-  const orders = sampleOrders(now).map((o, i) => {
-    const d = new Date(Math.max(o.placedAt, ws + 86400000 * i))
-    d.setHours(i === 0 ? 13 : 20, i === 0 ? 15 : 30, 0, 0)
-    return { ...o, placedAt: Math.min(d.getTime(), now - 3600000) }
-  })
   return {
     profile: {
       onboarded: false, email: '', verified: false, name: '',
@@ -31,11 +25,8 @@ function freshState() {
     },
     fastingOverride: null,
     cart: { restaurantId: null, lines: [], couponCode: 'auto', usePoints: false, discreet: true, joinGroupId: null, gift: null },
-    orders,
-    points: {
-      balance: orders.reduce((s, o) => s + o.pointsEarned, 0),
-      history: orders.map((o) => ({ id: 'h-' + o.id, label: `Order at ${sourceById(o.restaurantId).name}`, delta: o.pointsEarned, at: o.placedAt, sample: true })),
-    },
+    orders: [],
+    points: { balance: 0, history: [] },
     mess: null,
     groups: [],               // groups you host
     nearby: sampleNearbyGroups(now),
@@ -44,7 +35,28 @@ function freshState() {
     streakClaimedWeek: null,
     lastOrderId: null,
     favs: [],                 // saved restaurant ids
+    accounts: {},             // other people who signed in on this device, by accountKey
     toast: null,
+  }
+}
+
+/** Who a profile belongs to, so people sharing a device don't see each other's orders. */
+export const accountKey = (p) => (p?.accountType === 'normal' ? 'phone:' + p.phone : p?.accountType === 'student' || p?.email ? 'student:' + (p.email || 'guest').trim().toLowerCase() : null)
+
+/** Saved profile for an account on this device, or null if it's new here. */
+export const savedProfile = (state, key) => (accountKey(state.profile) === key ? state.profile : state.accounts?.[key]?.profile || null)
+
+const PERSONAL = ['profile', 'fastingOverride', 'cart', 'orders', 'points', 'mess', 'groups', 'streakClaimedWeek', 'lastOrderId', 'favs']
+const personal = (state) => Object.fromEntries(PERSONAL.map((k) => [k, state[k]]))
+
+/** Earlier versions started everyone with two sample orders. Remove those and their points. */
+function withoutSamples(s) {
+  if (!s.orders?.some((o) => o.sample) && !s.points?.history?.some((h) => h.sample)) return s
+  const given = s.points.history.filter((h) => h.sample).reduce((sum, h) => sum + h.delta, 0)
+  return {
+    ...s,
+    orders: s.orders.filter((o) => !o.sample),
+    points: { balance: Math.max(0, s.points.balance - given), history: s.points.history.filter((h) => !h.sample) },
   }
 }
 
@@ -52,7 +64,7 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) {
-      const s = JSON.parse(raw)
+      const s = withoutSamples(JSON.parse(raw))
       const now = Date.now()
       // Sample nearby orders are time-boxed; bring fresh ones back if they've all expired.
       const nearby = s.nearby?.some((g) => g.expiresAt > now) ? s.nearby : sampleNearbyGroups(now)
@@ -215,6 +227,18 @@ function reducer(state, a) {
     case 'rewards/config':
       return { ...state, rewardsConfig: { ...state.rewardsConfig, ...a.patch } }
 
+    case 'signin': {
+      // New people start from zero; returning people get their own orders, points and address back.
+      const key = accountKey(a.profile)
+      const current = accountKey(state.profile)
+      if (key === current && !a.fresh) return { ...state, profile: { ...state.profile, ...a.profile } }
+      const accounts = { ...state.accounts }
+      if (current && current !== key) accounts[current] = personal(state)
+      const saved = a.fresh ? null : accounts[key]
+      delete accounts[key]
+      const blank = freshState()
+      return { ...blank, ...saved, accounts, rewardsConfig: state.rewardsConfig, profile: { ...blank.profile, ...saved?.profile, ...a.profile } }
+    }
     case 'logout':
       // Back to sign-in. Orders, points, mess plan and preferences are kept for next sign-in.
       return { ...state, profile: { ...state.profile, onboarded: false, verified: false }, toast: null }

@@ -1,7 +1,7 @@
 import { photoUrl } from '../data/photos.js'
 import React, { useState } from 'react'
 import { CheckCircle2, Mail, ShieldCheck } from 'lucide-react'
-import { useStore, go } from '../store.jsx'
+import { useStore, go, accountKey, savedProfile } from '../store.jsx'
 import { Wordmark, Btn, Card, Chip, SampleTag, cx, Disclaimer } from '../components/ui.jsx'
 import { DIETS, ALLERGENS } from '../data/mock.js'
 import { DEFAULT_ADDRESS } from '../data/places.js'
@@ -49,6 +49,12 @@ export function BudgetPicker({ value, onChange }) {
   )
 }
 
+/** Sign-up answers: what this person saved before, or blank for someone new. */
+const startFrom = (saved) => ({
+  name: saved?.name || '', diet: saved?.diet || 'veg', allergies: saved?.allergies || [], fasting: saved?.fasting || [],
+  block: saved?.block || '', weeklyBudget: saved?.weeklyBudget || 1200, address: saved?.address || { state: '', city: '', college: '', hostel: '' },
+})
+
 export default function Onboarding() {
   const { state, dispatch } = useStore()
   const prev = state.profile
@@ -60,8 +66,7 @@ export default function Onboarding() {
   const [otp, setOtp] = useState('')
   const [verified, setVerified] = useState(false)
   const [err, setErr] = useState('')
-  // Returning after log-out: start from the saved preferences.
-  const [p, setP] = useState({ name: prev.name || '', diet: prev.diet || 'veg', allergies: prev.allergies || [], fasting: prev.fasting || [], block: prev.block || 'Hostel B', weeklyBudget: prev.weeklyBudget || 1200, address: prev.email && prev.address ? prev.address : { state: '', city: '', college: '', hostel: '' } })
+  const [p, setP] = useState(() => startFrom(null))
   const set = (patch) => setP((x) => ({ ...x, ...patch }))
 
   const sendOtp = () => {
@@ -72,17 +77,23 @@ export default function Onboarding() {
   const verify = () => {
     if (otp.trim() !== '1234') return setErr('Incorrect code. For this demo the code is 1234.')
     setErr(''); setVerified(true)
+    setP(startFrom(savedProfile(state, accountKey({ accountType: 'student', email }))))
   }
-  const finish = (profile = p, isVerified = verified, mail = email) => {
-    dispatch({ type: 'profile', patch: { ...(prev.accountType === 'normal' ? { showAll: false } : {}), ...profile, accountType: 'student', email: mail, verified: isVerified, onboarded: true } })
+  const finish = () => {
+    const address = Object.fromEntries(Object.entries(p.address).map(([k, v]) => [k, v.trim()]))
+    dispatch({ type: 'signin', profile: { ...p, address, block: address.hostel, accountType: 'student', email: verified ? email.trim() : '', verified, onboarded: true } })
     go('home')
   }
-  const quickDemo = () => finish({ name: '', diet: 'jain', allergies: [], fasting: ['ekadashi'], block: 'Hostel B', weeklyBudget: 1200, address: { ...DEFAULT_ADDRESS } }, true, 'student@college.ac.in')
+  // Quick start always opens a brand-new account, then asks for an address.
+  const quickDemo = () => {
+    dispatch({ type: 'signin', fresh: true, profile: { accountType: 'student', email: 'student@college.ac.in', verified: true, onboarded: true, askAddress: true, name: '', diet: 'jain', allergies: [], fasting: ['ekadashi'], block: 'Hostel B', weeklyBudget: 1200, address: { ...DEFAULT_ADDRESS } } })
+    go('home')
+  }
 
   const steps = ['Verify', 'Food preferences', 'Hostel & budget']
 
   const quickNormal = () => {
-    dispatch({ type: 'profile', patch: { accountType: 'normal', phone: '9876500000', name: 'Rahul', email: '', verified: false, onboarded: true,
+    dispatch({ type: 'signin', fresh: true, profile: { accountType: 'normal', askAddress: true, phone: '9876500000', name: 'Rahul', email: '', verified: false, onboarded: true,
       homeAddress: { label: 'Home', house: 'Flat 302, Tower B', area: 'Sector 21, Dwarka', city: 'New Delhi', pincode: '110075' }, block: 'Sector 21, Dwarka',
       diet: 'nonveg', allergies: [], fasting: [], showAll: true, examMode: false, comfortCare: false } })
     go('home')
@@ -181,7 +192,7 @@ export default function Onboarding() {
               )}
               <div className="mt-6 border-t border-gray-100 pt-5">
                 <p className="text-sm text-gray-600">Running the demo?</p>
-                <Btn variant="outline" className="mt-2 w-full" onClick={quickDemo}>Quick start: Jain student · ₹1,200/week · Hostel B</Btn>
+                <Btn variant="outline" className="mt-2 w-full" onClick={quickDemo}>Quick start: Jain student · ₹1,200/week</Btn>
               </div>
             </div>
           )}
@@ -205,7 +216,7 @@ export default function Onboarding() {
 
           {step === 2 && (
             <div className="space-y-6">
-              <div><h1 className="text-2xl font-extrabold text-gray-900">Where & how much?</h1><p className="mt-1 text-sm text-gray-600">Search your college, or pick state, city, college and hostel. We batch deliveries to your hostel to keep fees low.</p></div>
+              <div><h1 className="text-2xl font-extrabold text-gray-900">Where & how much?</h1><p className="mt-1 text-sm text-gray-600">Search your college, pick it from the list, or type your own address from anywhere. We batch deliveries to your hostel to keep fees low.</p></div>
               <section><h2 className="mb-2 font-semibold text-gray-900">Delivery address</h2>
                 <AddressPicker value={p.address} onChange={(address) => set({ address, block: address.hostel || p.block })} />
               </section>
@@ -213,7 +224,7 @@ export default function Onboarding() {
               <label className="block text-sm font-semibold text-gray-800">What should we call you? <span className="font-normal text-gray-500">(optional, never shared)</span>
                 <input value={p.name} onChange={(e) => set({ name: e.target.value })} placeholder="First name" className="mt-1 h-11 w-full rounded-xl border border-gray-300 px-3 font-normal outline-none focus:border-brand" />
               </label>
-              <div className="flex gap-2"><Btn variant="soft" onClick={() => setStep(1)}>Back</Btn><Btn className="flex-1" size="lg" disabled={!addressComplete(p.address)} onClick={() => finish()}>{addressComplete(p.address) ? 'Start eating well' : 'Choose your hostel to continue'}</Btn></div>
+              <div className="flex gap-2"><Btn variant="soft" onClick={() => setStep(1)}>Back</Btn><Btn className="flex-1" size="lg" disabled={!addressComplete(p.address)} onClick={() => finish()}>{addressComplete(p.address) ? 'Start eating well' : 'Add your address to continue'}</Btn></div>
             </div>
           )}
         </Card>

@@ -1,18 +1,18 @@
 // Student Nutrition Assistant — all values are rough estimates from
 // restaurant-declared menu data. Not medical advice.
-import { SAMPLE_MEALS, itemById, DISHES } from '../data/mock.js'
+import { itemById, DISHES } from '../data/mock.js'
 import { checkItem } from './safety.js'
 import { unitPrice } from './pricing.js'
 
 const DAY = 86400000
 const startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
 
-/** Combine sample history with real orders placed in the prototype. */
+/** Meals from the last 7 days, taken from this person's own orders. */
 export function mealLog(orders, now = Date.now()) {
   const today = startOfDay(now)
-  const log = SAMPLE_MEALS.map((m) => ({ ...m, sample: true }))
+  const log = []
   for (const o of orders) {
-    if (o.sample || o.kindCare) continue
+    if (o.cancelled || o.kindCare) continue
     const dayAgo = Math.round((today - startOfDay(o.placedAt)) / DAY)
     if (dayAgo > 6) continue
     const items = o.items.map((l) => itemById(l.id)).filter((d) => d && !d.kind)
@@ -31,22 +31,25 @@ export function mealLog(orders, now = Date.now()) {
 }
 
 export function weeklyScore(log, messActiveDays = 0) {
-  const days = [0, 1, 2, 3, 4, 5, 6]
+  if (!log.length) return { empty: true, overall: 0, protein: 0, vegetables: 0, balance: 0, junkRatio: 0, junkScore: 0, avgProtein: 0, vegDays: 0, junkMeals: 0, total: 0, span: 0, daysSinceVeg: 0, streak: 0, messActiveDays }
+  // Count only the days since the first logged meal, so new accounts aren't marked down for days before they joined.
+  const span = Math.max(...log.map((m) => m.dayAgo)) + 1
+  const days = Array.from({ length: span }, (_, i) => i)
   const perDayProtein = days.map((d) => log.filter((m) => m.dayAgo === d).reduce((s, m) => s + m.protein, 0))
-  const avgProtein = Math.round(perDayProtein.reduce((a, b) => a + b, 0) / 7)
+  const avgProtein = Math.round(perDayProtein.reduce((a, b) => a + b, 0) / span)
   const vegDays = days.filter((d) => log.some((m) => m.dayAgo === d && m.veg)).length
   const balancedMeals = log.filter((m) => m.balanced).length
   const junkMeals = log.filter((m) => m.junk).length
   const total = Math.max(1, log.length)
 
   const protein = Math.min(100, Math.round((avgProtein / 50) * 100))
-  const vegetables = Math.round((vegDays / 7) * 100)
+  const vegetables = Math.round((vegDays / span) * 100)
   const balance = Math.round((balancedMeals / total) * 100)
   const junkRatio = Math.round((junkMeals / total) * 100)
   const junkScore = 100 - junkRatio
   const overall = Math.round(protein * 0.3 + vegetables * 0.3 + balance * 0.2 + junkScore * 0.2)
 
-  let daysSinceVeg = 7
+  let daysSinceVeg = span
   for (const d of days) if (log.some((m) => m.dayAgo === d && m.veg)) { daysSinceVeg = d; break }
 
   // healthy day = has vegetables and no junk; streak counts back from today/yesterday
@@ -54,7 +57,7 @@ export function weeklyScore(log, messActiveDays = 0) {
   let streak = 0
   for (let d = healthyDay(0) ? 0 : 1; d < 7 && healthyDay(d); d++) streak++
 
-  return { overall, protein, vegetables, balance, junkRatio, junkScore, avgProtein, vegDays, junkMeals, total, daysSinceVeg, streak, messActiveDays }
+  return { overall, protein, vegetables, balance, junkRatio, junkScore, avgProtein, vegDays, junkMeals, total, span, daysSinceVeg, streak, messActiveDays }
 }
 
 export function grade(score) {
@@ -71,6 +74,7 @@ function cheapest(pred, profile, isFasting, isStudent) {
 
 /** Gentle, non-medical nudges. Each may carry a dish suggestion. */
 export function nudges(score, profile, isFasting, isStudent) {
+  if (score.empty) return []
   const out = []
   if (score.daysSinceVeg >= 3) {
     const pick = DISHES.find((d) => d.id === 'd101' && checkItem(d, profile, isFasting).safe) || cheapest((d) => d.tags.includes('vegetables') && d.course === 'main', profile, isFasting, isStudent)

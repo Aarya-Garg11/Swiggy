@@ -7,7 +7,6 @@ import { Card, Btn, Modal, PageHeader, SampleTag, RestaurantThumb, cx } from '..
 import { sourceById, itemById } from '../data/mock.js'
 import { fmt } from '../lib/pricing.js'
 import { trackOrder, fmtTime } from '../lib/tracking.js'
-import { sampleHistory } from '../lib/history.js'
 
 const ISSUES = [
   { id: 'where', icon: Clock, label: 'Where is my order?', live: true },
@@ -100,7 +99,7 @@ function Chat({ order, issue, onClose }) {
           <div className="rounded-2xl bg-white p-3 ring-1 ring-black/5">
             {items.map((l) => (
               <label key={l.id} className="flex min-h-10 items-center gap-2 text-sm">
-                <input type="checkbox" className="h-4 w-4 accent-[#FC8019]" checked={picked.includes(l.id)} onChange={() => setPicked((x) => (x.includes(l.id) ? x.filter((y) => y !== l.id) : [...x, l.id]))} />
+                <input type="checkbox" className="h-4 w-4 accent-[#FF5200]" checked={picked.includes(l.id)} onChange={() => setPicked((x) => (x.includes(l.id) ? x.filter((y) => y !== l.id) : [...x, l.id]))} />
                 {l.qty} × {l.item.name}
               </label>
             ))}
@@ -146,8 +145,7 @@ export default function Support({ orderId }) {
   const [chat, setChat] = useState(null)
   const [faq, setFaq] = useState(null)
   const [calling, setCalling] = useState(false)
-  // Sample history orders aren't stored, so look them up too (support still works for them).
-  const order = state.orders.find((o) => o.id === orderSel) || (orderSel ? sampleHistory(state.profile).find((o) => o.id === orderSel) : null)
+  const order = state.orders.find((o) => o.id === orderSel)
   const recent = [...state.orders].sort((a, b) => !trackOrder(a, now).delivered - !trackOrder(b, now).delivered || b.placedAt - a.placedAt).slice(0, 6)
   const t = order && trackOrder(order, now)
 

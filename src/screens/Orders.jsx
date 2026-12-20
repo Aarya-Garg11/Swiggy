@@ -1,11 +1,11 @@
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import { Headphones, RotateCcw, ChevronRight, ChevronDown, Star, Search, CheckCircle2, X } from 'lucide-react'
 import { useStore, useNow, go } from '../store.jsx'
 import { Card, Btn, PageHeader, SampleTag, Chip, VegDot, RestaurantThumb, cx } from '../components/ui.jsx'
 import { itemById, sourceById } from '../data/mock.js'
 import { fmt } from '../lib/pricing.js'
 import { trackOrder, fmtTime } from '../lib/tracking.js'
-import { sampleHistory, monthKey, monthLabel } from '../lib/history.js'
+import { monthKey, monthLabel } from '../lib/history.js'
 
 const dateLabel = (ms) => {
   const d = new Date(ms), today = new Date()
@@ -73,7 +73,6 @@ function OrderCard({ o }) {
           {o.rescue && <span className="font-semibold text-green-700">🌱 Rescued meal</span>}
           {o.gift && <span className="font-semibold text-pink-700">🎁 Gift for {o.gift.name}</span>}
           {o.joinedGroupId && <span className="font-semibold text-sky-700">Shared delivery</span>}
-          {(o.sample || o.history) && <span className="rounded bg-gray-100 px-1.5 py-0.5 font-semibold text-gray-600">Sample</span>}
         </div>
         {open && (
           <dl className="mt-3 space-y-1 rounded-xl bg-gray-50 p-3 text-sm">
@@ -83,6 +82,7 @@ function OrderCard({ o }) {
             {o.pointsDiscount > 0 && <div className="flex justify-between text-violet-800"><dt>Points</dt><dd>−{fmt(o.pointsDiscount)}</dd></div>}
             <div className="flex justify-between border-t border-gray-200 pt-1 font-bold"><dt>{paidLabel(o)}</dt><dd>{fmt(o.total)}</dd></div>
             {saved > 0 && <div className="text-xs font-semibold text-green-800">You saved {fmt(saved)} on this order</div>}
+            <button onClick={() => go('order/' + o.id)} className="min-h-9 text-sm font-bold text-brand-ink hover:underline">View order details</button>
           </dl>
         )}
       </div>
@@ -91,7 +91,7 @@ function OrderCard({ o }) {
           ? <button onClick={reorder} className="flex min-h-12 items-center justify-center gap-1.5 text-sm font-extrabold text-brand hover:bg-brand-soft"><RotateCcw size={15} /> REORDER</button>
           : <span className="flex min-h-12 items-center justify-center text-xs text-gray-500">One-off deal</span>}
         <button onClick={() => go('help/' + o.id)} className="flex min-h-12 items-center justify-center gap-1 border-l border-gray-100 text-sm font-extrabold text-gray-700 hover:bg-gray-50"><Headphones size={15} /> HELP</button>
-        <button onClick={() => (o.history || o.sample ? setOpen((x) => !x) : go('order/' + o.id))} className="flex min-h-12 items-center justify-center gap-1 border-l border-gray-100 text-sm font-extrabold text-gray-700 hover:bg-gray-50">
+        <button onClick={() => setOpen((x) => !x)} className="flex min-h-12 items-center justify-center gap-1 border-l border-gray-100 text-sm font-extrabold text-gray-700 hover:bg-gray-50">
           {o.rating?.food ? <><Star size={14} className="fill-amber-400 text-amber-400" /> {o.rating.food} ·</> : null} {open ? 'HIDE' : 'BILL'}
         </button>
       </div>
@@ -105,10 +105,9 @@ export default function Orders() {
   const [tab, setTab] = useState('all')
   const [q, setQ] = useState('')
   const [openMonths, setOpenMonths] = useState({})
-  const history = useMemo(() => sampleHistory(state.profile), [state.profile.diet, state.profile.allergies]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const live = state.orders.filter((o) => !trackOrder(o, now).delivered)
-  let past = [...state.orders.filter((o) => trackOrder(o, now).delivered), ...history].sort((a, b) => b.placedAt - a.placedAt)
+  let past = state.orders.filter((o) => trackOrder(o, now).delivered).sort((a, b) => b.placedAt - a.placedAt)
   if (tab === 'food') past = past.filter((o) => !o.kindCare)
   if (tab === 'pantry') past = past.filter((o) => o.kindCare)
   if (tab === 'rescued') past = past.filter((o) => o.rescue)
@@ -164,7 +163,6 @@ export default function Orders() {
         })}
         {!months.length && <Card className="p-6 text-center text-sm text-gray-600">{term ? `No orders match "${q}".` : 'No past orders yet.'}<div className="mt-3"><Btn onClick={() => go('food')}>Order food</Btn></div></Card>}
       </div>
-      <p className="mt-4 text-xs text-gray-500">Orders older than this week are sample history for the demo and don't affect your budget or points.</p>
     </div>
   )
 }

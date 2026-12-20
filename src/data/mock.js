@@ -303,33 +303,6 @@ export const DEFAULT_REWARDS_CONFIG = {
   orderTogetherHostBonus: 15, // per student who joins your order
 }
 
-// ── Sample history (last 6 days) for the Nutrition assistant ──
-// dayAgo: 1 = yesterday. Deliberately no vegetables in the last 3 days so the
-// "No vegetables in 3 days" nudge can be seen in the demo.
-export const SAMPLE_MEALS = [
-  { dayAgo: 6, name: 'Mess lunch · Dal, lauki sabzi, rice', source: 'Mess', protein: 16, veg: true, junk: false, balanced: true },
-  { dayAgo: 6, name: 'Mess dinner · Mixed dal, roti, parwal', source: 'Mess', protein: 15, veg: true, junk: false, balanced: true },
-  { dayAgo: 5, name: 'Mess lunch · Gatte, roti, rice', source: 'Mess', protein: 13, veg: true, junk: false, balanced: true },
-  { dayAgo: 5, name: 'Masala Maggi (late night)', source: 'Order', protein: 7, veg: false, junk: true, balanced: false },
-  { dayAgo: 4, name: 'Mess lunch · Moong dal, jeera rice, tinda', source: 'Mess', protein: 15, veg: true, junk: false, balanced: true },
-  { dayAgo: 4, name: 'Jain Paneer Wrap', source: 'Order', protein: 20, veg: false, junk: false, balanced: false, sampleOrderId: 's1' },
-  { dayAgo: 3, name: 'Jain Poha + Elaichi Chai', source: 'Order', protein: 8, veg: false, junk: false, balanced: false, sampleOrderId: 's2' },
-  { dayAgo: 3, name: 'Canteen samosa ×2', source: 'Canteen', protein: 6, veg: false, junk: true, balanced: false },
-  { dayAgo: 2, name: 'Curd rice', source: 'Canteen', protein: 8, veg: false, junk: false, balanced: false },
-  { dayAgo: 2, name: 'Cheese Maggi (late night)', source: 'Canteen', protein: 10, veg: false, junk: true, balanced: false },
-  { dayAgo: 1, name: 'Makhana + Hot chocolate', source: 'Canteen', protein: 10, veg: false, junk: false, balanced: false },
-  { dayAgo: 1, name: 'Jain Pav Bhaji', source: 'Canteen', protein: 9, veg: false, junk: true, balanced: false },
-]
-
-// Two sample past orders this week, so the demo starts at "2 of 5 orders".
-export function sampleOrders(now = Date.now()) {
-  const day = 86400000
-  return [
-    { id: 's1', sample: true, restaurantId: 'r3', items: [{ id: 'd302', qty: 1 }], originalTotal: 129, itemTotal: 116, couponCode: 'CAMPUS20', couponDiscount: 23, deliveryFee: 30, deliveryPaid: 30, pointsUsed: 0, pointsDiscount: 0, total: 123, pointsEarned: 12, placedAt: now - 4 * day },
-    { id: 's2', sample: true, restaurantId: 'r7', items: [{ id: 'd702', qty: 1 }, { id: 'd705', qty: 1 }], originalTotal: 65, itemTotal: 59, couponCode: null, couponDiscount: 0, deliveryFee: 20, deliveryPaid: 20, pointsUsed: 0, pointsDiscount: 0, total: 79, pointsEarned: 7, placedAt: now - 3 * day },
-  ]
-}
-
 // Open "Order Together" orders from other students near the hostel.
 export function sampleNearbyGroups(now = Date.now()) {
   const min = 60000

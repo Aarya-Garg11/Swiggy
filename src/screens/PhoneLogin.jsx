@@ -2,7 +2,7 @@
 // Prototype: no SMS is sent (demo code 1234) and the number stays in this browser.
 import React, { useState } from 'react'
 import { Phone, ShieldCheck } from 'lucide-react'
-import { useStore, go } from '../store.jsx'
+import { useStore, go, accountKey, savedProfile } from '../store.jsx'
 import { Btn, Card } from '../components/ui.jsx'
 import { HomeAddressForm, homeAddressComplete } from '../components/AddressPicker.jsx'
 
@@ -14,9 +14,9 @@ export default function PhoneLogin({ onBack }) {
   const [otp, setOtp] = useState('')
   const [step, setStep] = useState('phone') // phone → details
   const [err, setErr] = useState('')
-  const [name, setName] = useState(prev.accountType === 'normal' ? prev.name || '' : '')
-  const [email, setEmail] = useState(prev.accountType === 'normal' ? prev.email || '' : '')
-  const [addr, setAddr] = useState(prev.accountType === 'normal' && prev.homeAddress ? prev.homeAddress : { label: 'Home' })
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [addr, setAddr] = useState({ label: 'Home' })
 
   const sendOtp = () => {
     if (!/^[6-9]\d{9}$/.test(phone)) return setErr('Enter a valid 10-digit mobile number.')
@@ -26,13 +26,14 @@ export default function PhoneLogin({ onBack }) {
     if (otp.trim() !== '1234') return setErr('Incorrect code. For this demo the code is 1234.')
     setErr('')
     // Returning customer with saved details: straight in.
-    if (prev.accountType === 'normal' && prev.phone === phone && prev.name && homeAddressComplete(prev.homeAddress)) return finish(prev.name, prev.email, prev.homeAddress)
+    const saved = savedProfile(state, accountKey({ accountType: 'normal', phone }))
+    if (saved?.name && homeAddressComplete(saved.homeAddress)) return finish(saved.name, saved.email || '', saved.homeAddress)
     setStep('details')
   }
   const finish = (n = name, e = email, a = addr) => {
     dispatch({
-      type: 'profile',
-      patch: {
+      type: 'signin',
+      profile: {
         accountType: 'normal', phone, name: n.trim(), email: e.trim(), verified: false, onboarded: true,
         homeAddress: a, block: a.area,
         // A regular customer sees every dish, like a normal food app.
