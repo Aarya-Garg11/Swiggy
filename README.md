@@ -13,17 +13,20 @@ npm run dev      # http://localhost:5173
    (or press *Quick start* on the first screen).
 2. **AI Picks** → type `₹150 lunch, high protein` → 3 coupon-applied options → *Order this*.
 3. Pay → on the confirmation, switch on **Open for nearby orders** → *Watch who joins*.
-4. *Join as a second student (demo)* → add an item → *Join & pay* → fee per person drops (₹25 → ₹13).
-5. **Rewards** shows points earned and "3 of 5 orders to unlock".
+4. *Join as a second student (demo)* → add an item → *Join & pay* → fee per person drops.
+5. **Rewards** shows points earned and "1 of 5 orders to unlock".
 6. **Nutrition** shows the weekly score and nudges.
 7. **Profile & settings** → turn on **Comfort Care** → open a bundle → discreet delivery.
+
+Every new account starts at zero: no orders, spending or points. Each phone number or college email
+keeps its own data on the device. Quick start always opens a fresh account and asks for an address.
 
 Reset any time from Profile & settings → *Reset demo* (state lives in localStorage).
 
 ## Where things live
 | Area | File |
 |---|---|
-| Mock restaurants, dishes, coupons, mess menus, sample history | `src/data/mock.js` |
+| Mock restaurants, dishes, coupons, mess menus | `src/data/mock.js` |
 | Price, coupon, delivery-split and points math (deterministic) | `src/lib/pricing.js` |
 | Dietary Safe Mode | `src/lib/safety.js` |
 | Recommender: text parsing (LLM plug-in point) + combo ranking | `src/lib/recommender.js` |

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Home, Sparkles, UtensilsCrossed, CalendarDays, Users, HeartPulse, Gift, Flower2, ShoppingBag, User, Menu, X, MoreHorizontal, Receipt, ArrowLeft, Headphones, Search, Percent, Heart, Info } from 'lucide-react'
 import { ActiveOrderBar } from './Tracking.jsx'
-import { AddressButton } from './AddressPicker.jsx'
+import { AddressButton, AddressPrompt } from './AddressPicker.jsx'
 import { useStore, useDerived, go, goBack } from '../store.jsx'
 
 import { Wordmark, StudentBadge, cx, SampleTag, LogoutButton } from './ui.jsx'
@@ -244,6 +244,7 @@ export default function Layout({ route, children }) {
         </div>
       </main>
       <Footer />
+      <AddressPrompt />
       {drawer && <Drawer route={route} onClose={() => setDrawer(false)} />}
       <CartBar route={route} />
       <BottomTabs route={route} />
