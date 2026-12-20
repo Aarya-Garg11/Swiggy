@@ -26,5 +26,6 @@ import OWN from './dish-photos.json'
 const OWN_SET = new Set(OWN)
 
 const url = (key) => (key ? `${import.meta.env.BASE_URL}food/${key}.jpg` : null)
+export const photoUrl = url
 export const dishPhoto = (id) => (OWN_SET.has(id) ? url('dish/' + id) : url(DISH[id]))
 export const restaurantPhoto = (id) => url(RESTAURANT[id])
