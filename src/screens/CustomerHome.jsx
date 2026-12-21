@@ -11,7 +11,7 @@ export default function CustomerHome() {
   const hour = new Date().getHours()
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
   return (
-    <div className="space-y-10">
+    <div className="space-y-7 md:space-y-10">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{greet}{p.name ? `, ${p.name.split(' ')[0]}` : ''}</h1>
         <button onClick={() => go('food')} className="mt-4 flex h-13 w-full items-center justify-between rounded-2xl bg-[#f0f0f5] px-5 text-left text-gray-600 transition hover:bg-gray-200">
@@ -23,7 +23,7 @@ export default function CustomerHome() {
       <hr className="border-gray-200" />
       <TopRestaurants title={`Top restaurants in ${area}`} />
       <hr className="border-gray-200" />
-      <RestaurantExplorer title={`Restaurants with online food delivery in ${area}`} />
+      <RestaurantExplorer short title={`Restaurants with online food delivery in ${area}`} />
     </div>
   )
 }

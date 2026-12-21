@@ -83,13 +83,13 @@ export function useRestaurantRows() {
   })
 }
 
-export function RestaurantRowCard({ row, className }) {
+export function RestaurantRowCard({ row, className, list }) {
   const { state } = useStore()
   const p = state.profile
   const { r, dishes, safe, from } = row
   return (
     <div className={className}>
-      <RestaurantCard r={r} from={from}
+      <RestaurantCard r={r} from={from} list={list}
         matchLabel={isNormalUser(p) ? null : safe.length === dishes.length ? 'All dishes suit you' : safe.length ? `${safe.length} of ${dishes.length} dishes suit you` : 'No dishes match Safe Mode'}
         matchTone={safe.length ? 'green' : 'red'}
         badges={p.examMode && (r.eta <= 22 || r.lateNight) ? <Badge tone="purple">📚 Exam pick</Badge> : null} />
@@ -125,8 +125,11 @@ const FILTERS = [
   { id: 'fav', label: 'My favourites', test: (x, favs) => favs.includes(x.r.id) },
 ]
 
-/** Sort + filter pills and the restaurant grid. `query` narrows it by name, cuisine or dish. */
-export function RestaurantExplorer({ title, query = '' }) {
+const PHONE_LIMIT = 6
+
+/** Sort + filter pills and the restaurant grid. `query` narrows it by name, cuisine or dish; `short` starts phones with a few. */
+export function RestaurantExplorer({ title, query = '', short }) {
+  const [all, setAll] = useState(!short)
   const { state } = useStore()
   const [sort, setSort] = useState('rel')
   const [sorting, setSorting] = useState(false)
@@ -158,9 +161,10 @@ export function RestaurantExplorer({ title, query = '' }) {
           )
         })}
       </div>
-      <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-9 @md:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4">
-        {rows.map((row) => <RestaurantRowCard key={row.r.id} row={row} />)}
+      <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-5 sm:mt-6 sm:grid-cols-2 sm:gap-y-9 @3xl:grid-cols-3 @5xl:grid-cols-4">
+        {rows.map((row, i) => <RestaurantRowCard key={row.r.id} row={row} list className={!all && i >= PHONE_LIMIT ? 'hidden sm:block' : undefined} />)}
       </div>
+      {!all && rows.length > PHONE_LIMIT && <Btn variant="outline" size="lg" className="mt-5 w-full sm:hidden" onClick={() => setAll(true)}>Show all {rows.length} restaurants</Btn>}
       {!rows.length && (
         <div className="rounded-3xl bg-gray-50 px-6 py-12 text-center">
           <div className="text-lg font-extrabold text-gray-900">No restaurants match</div>

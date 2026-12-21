@@ -28,6 +28,7 @@ export default function Cart() {
   const cfg = state.rewardsConfig
   const normal = isNormalUser(state.profile)
   const [paying, setPaying] = useState(false)
+  const [allCoupons, setAllCoupons] = useState(false)
   if (!c.lines.length) return (
     <div>
       <PageHeader title="Cart" />
@@ -57,6 +58,9 @@ export default function Cart() {
     dispatch({ type: 'order/place', bill, id, paidVia: pay.method || (bill.total === 0 ? 'points' : 'upi'), payRef: pay.ref || null })
     go('order/' + id)
   }
+  const checkout = () => (bill.total === 0 ? place() : setPaying(true))
+  // Usable coupons first, so the short list is the useful one.
+  const coupons = COUPONS.map((cp) => ({ cp, ev: evaluateCoupon(cp, ctx) })).sort((a, b) => (b.cp.code === bill.coupon?.code) - (a.cp.code === bill.coupon?.code) || b.ev.eligible - a.ev.eligible)
 
   return (
     <div>
@@ -103,8 +107,7 @@ export default function Cart() {
             <h2 className="font-bold text-gray-900">Coupons</h2>
             <p className="text-sm text-gray-600">Best one is picked automatically. Tap to change.</p>
             <div className="mt-3 grid grid-cols-1 gap-2 @xl:grid-cols-2">
-              {COUPONS.map((cp) => {
-                const ev = evaluateCoupon(cp, ctx)
+              {(allCoupons ? coupons : coupons.slice(0, 2)).map(({ cp, ev }) => {
                 const selected = bill.coupon?.code === cp.code
                 return (
                   <button key={cp.code} disabled={!ev.eligible} onClick={() => dispatch({ type: 'cart/patch', patch: { couponCode: selected ? null : cp.code } })}
@@ -116,6 +119,7 @@ export default function Cart() {
                 )
               })}
             </div>
+            {coupons.length > 2 && <button className="mt-1 min-h-11 w-full text-sm font-semibold text-brand-ink hover:underline" aria-expanded={allCoupons} onClick={() => setAllCoupons(!allCoupons)}>{allCoupons ? 'Show fewer coupons' : `See all ${coupons.length} coupons`}</button>}
             {c.couponCode !== 'auto' && <button className="mt-2 text-sm font-semibold text-brand-ink hover:underline" onClick={() => dispatch({ type: 'cart/patch', patch: { couponCode: 'auto' } })}>Use best coupon automatically</button>}
           </Card>
 
@@ -170,12 +174,17 @@ export default function Cart() {
               <p className="mt-2 text-sm text-gray-600">Leaves {fmt(d.left - bill.total)} of your weekly budget.</p>
             )}
             {giftBlocked && <p className="mt-2 rounded-lg bg-pink-50 px-3 py-2 text-sm text-rose-900">Add her name and hostel to send this gift.</p>}
-            <Btn size="lg" className="mt-3 w-full" disabled={giftBlocked} onClick={() => (bill.total === 0 ? place() : setPaying(true))}>{bill.total === 0 ? 'Place order (paid with points)' : `Pay ${fmt(bill.total)}`}</Btn>
+            <Btn size="lg" className="mt-3 w-full max-md:hidden" disabled={giftBlocked} onClick={checkout}>{bill.total === 0 ? 'Place order (paid with points)' : `Pay ${fmt(bill.total)}`}</Btn>
             {paying && <PaymentSheet amount={bill.total} payee={isCare && c.discreet ? 'Campus' : r.name} onClose={() => setPaying(false)} onPaid={(pay) => { setPaying(false); place(pay) }} />}
             <p className="mt-2 text-center text-xs text-gray-500">Payment is simulated in this prototype.</p>
           </Card>
           {!isCare && <Disclaimer />}
         </div>
+      </div>
+      {/* Phones: total and Pay stay in reach without scrolling. */}
+      <div className="fixed inset-x-0 bottom-(--tabs) z-20 flex items-center gap-4 border-t border-gray-200 bg-white px-4 py-3 md:hidden">
+        <div className="shrink-0"><div className="text-xs text-gray-600">To pay</div><div className="text-xl font-extrabold leading-tight text-gray-900">{fmt(bill.total)}</div></div>
+        <Btn size="lg" className="flex-1" disabled={giftBlocked} onClick={checkout}>{giftBlocked ? 'Add gift details' : bill.total === 0 ? 'Place order' : 'Pay now'}</Btn>
       </div>
     </div>
   )

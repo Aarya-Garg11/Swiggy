@@ -319,10 +319,10 @@ export function Modal({ title, onClose, children, wide }) {
   // Rendered into <body> so a parent with blur/transform (e.g. the sticky header) can't trap it.
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className={cx('animate-fadeup max-h-[90vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className={cx('animate-fadeup max-h-[90vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:rounded-3xl sm:pb-5', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
         <div className="mb-3 flex items-start justify-between gap-3">
           <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-          <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full hover:bg-gray-100" aria-label="Close"><X size={18} /></button>
+          <button onClick={onClose} className="-mr-1 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-gray-100" aria-label="Close"><X size={18} /></button>
         </div>
         {children}
       </div>
@@ -390,33 +390,33 @@ export function HeartButton({ id, name, className }) {
   )
 }
 
-/** Big, image-first restaurant card. */
-export function RestaurantCard({ r, from, matchLabel, matchTone = 'green', badges, onClick }) {
+/** Big, image-first restaurant card. `list` makes it a short row with a small photo on phones. */
+export function RestaurantCard({ r, from, matchLabel, matchTone = 'green', badges, onClick, list }) {
   const { isStudent } = useDerived()
   const offer = offerFor(r, isStudent)
   return (
     <div className="relative transition duration-200 hover:scale-[0.97]">
-      <button onClick={onClick || (() => go('restaurant/' + r.id))} className="block w-full min-w-0 text-left">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-md">
+      <button onClick={onClick || (() => go('restaurant/' + r.id))} className={cx('w-full min-w-0 text-left', list ? 'flex items-center gap-3 sm:block' : 'block')}>
+        <div className={cx('relative overflow-hidden rounded-2xl shadow-md', list ? 'h-28 w-28 shrink-0 sm:aspect-[3/2] sm:h-auto sm:w-full' : 'aspect-[3/2]')}>
           <Photo src={restaurantPhoto(r.id)} emoji={r.emoji} hue={r.hue} className="h-full w-full" emojiClass="text-6xl" />
-          <div className="absolute inset-x-0 bottom-0 flex items-baseline gap-1.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-2 pt-12 text-white">
-            <span className="text-xl font-black tracking-tight">{offer.big}</span><span className="text-sm font-extrabold">{offer.small}</span>
+          <div className={cx('absolute inset-x-0 bottom-0 flex items-baseline gap-1.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent pb-2 pt-12 text-white', list ? 'px-2 sm:px-3' : 'px-3')}>
+            <span className={cx('font-black tracking-tight', list ? 'text-base sm:text-xl' : 'text-xl')}>{offer.big}</span><span className={cx('text-sm font-extrabold', list && 'hidden sm:inline')}>{offer.small}</span>
           </div>
           <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
           {r.lateNight && <span className="absolute left-2 top-2 rounded-md bg-black/75 px-2 py-1 text-[10px] font-bold text-white">OPEN TILL 3 AM</span>}
         </div>
-        <div className="mt-3 px-1">
-          <div className="truncate text-lg font-bold leading-tight text-gray-900">{r.name}</div>
+        <div className={list ? 'flex-1 sm:mt-3 sm:px-1' : 'mt-3 px-1'}>
+          <div className={cx('truncate text-lg font-bold leading-tight text-gray-900', list && 'pr-9 sm:pr-0')}>{r.name}</div>
           <div className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-gray-900">
             <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#116649]"><Star size={11} className="fill-white text-white" aria-hidden /></span>
-            {r.rating} <span className="text-gray-600">({ratingCount(r.id)})</span> <span aria-hidden>•</span> {r.eta}-{r.eta + 5} mins
+            {r.rating} <span className={cx('text-gray-600', list && 'max-[359px]:hidden')}>({ratingCount(r.id)})</span> <span aria-hidden>•</span> {r.eta}-{r.eta + 5} mins
           </div>
           <div className="mt-0.5 truncate text-[15px] text-gray-600">{r.tagline.split(' · ').join(', ')}</div>
           <div className="truncate text-[15px] text-gray-600">{r.distanceKm} km • ₹{costForTwo(r.id)} for two{from != null ? ` • from ₹${from}` : ''}</div>
           {(matchLabel || badges) && <div className="mt-1.5 flex flex-wrap gap-1">{matchLabel && <Badge tone={matchTone}>{matchLabel}</Badge>}{badges}</div>}
         </div>
       </button>
-      <HeartButton id={r.id} name={r.name} className="absolute right-1 top-1 text-white" />
+      <HeartButton id={r.id} name={r.name} className={cx('absolute', list ? '-right-2 -top-1 text-gray-400 sm:right-1 sm:top-1 sm:text-white' : 'right-1 top-1 text-white')} />
     </div>
   )
 }

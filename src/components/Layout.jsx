@@ -117,13 +117,20 @@ function Header({ route }) {
   )
 }
 
-function TopBar({ onMenu }) {
+/** Screens opened from a tab show the logo on phones; deeper screens show a back arrow instead. */
+const TAB_SCREENS = { student: ['home', 'food', 'ai', 'together', 'more'], normal: ['home', 'food', 'orders', 'help', 'profile'] }
+const isTabScreen = (route, normal) => TAB_SCREENS[normal ? 'normal' : 'student'].includes(route.name) && !route.param
+const leave = (route) => (route.name === 'order' ? go('orders') : goBack(PARENT[route.name] || 'home'))
+
+function TopBar({ route, onMenu }) {
   const { state } = useStore()
+  const tab = isTabScreen(route, state.profile.accountType === 'normal')
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-gray-200 bg-white/95 px-4 backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 bg-white/95 px-4 md:h-16 backdrop-blur lg:hidden">
       <button onClick={onMenu} className="hidden h-11 w-11 place-items-center rounded-xl hover:bg-gray-100 md:grid" aria-label="Open menu"><Menu /></button>
-      <button onClick={() => go('home')} aria-label="Home" className="shrink-0"><Wordmark small /></button>
-      <div className="ml-auto flex min-w-0 items-center gap-2">
+      {!tab && <button onClick={() => leave(route)} className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-gray-100 md:hidden" aria-label="Go back"><ArrowLeft size={22} /></button>}
+      <button onClick={() => go('home')} aria-label="Home" className={cx('shrink-0', !tab && 'hidden md:block')}><Wordmark small /></button>
+      <div className={cx('flex min-w-0 items-center gap-2 md:ml-auto', tab && 'ml-auto')}>
         <AddressButton />
         {state.profile.verified && <span className="hidden sm:inline"><StudentBadge /></span>}
       </div>
@@ -147,7 +154,6 @@ function Drawer({ route, onClose }) {
 
 function BottomTabs({ route }) {
   const { state } = useStore()
-  const count = state.cart.lines.reduce((s, l) => s + l.qty, 0)
   const normal = state.profile.accountType === 'normal'
   const tabs = normal ? [
     { key: 'home', label: 'Home', icon: Home },
@@ -170,10 +176,9 @@ function BottomTabs({ route }) {
         {tabs.map(({ key, label, icon: Icon }) => {
           const active = key === 'more' ? !main.includes(g) : g === key
           return (
-            <button key={key} onClick={() => go(key)} className={cx('relative flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold', active ? 'text-brand-ink' : 'text-gray-600')}>
-              <Icon size={22} className={active ? 'text-brand' : ''} />
+            <button key={key} onClick={() => go(key)} aria-current={active ? 'page' : undefined} className={cx('flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold', active ? 'text-brand-ink' : 'text-gray-600')}>
+              <span className={cx('grid h-8 w-14 place-items-center rounded-full transition-colors', active && 'bg-brand-soft')}><Icon size={22} className={active ? 'text-brand' : ''} /></span>
               {label}
-              {key === 'more' && count > 0 && <span className="absolute right-[22%] top-2 rounded-full bg-brand px-1.5 text-[10px] leading-4 text-white">{count}</span>}
             </button>
           )
         })}
@@ -191,7 +196,7 @@ function CartBar({ route }) {
   const bill = computeBill({ lines: c.lines, restaurantId: c.restaurantId, isStudent })
   const n = c.lines.reduce((s, l) => s + l.qty, 0)
   return (
-    <div className={cx('fixed inset-x-0 bottom-16 z-20 px-3 pb-2 md:bottom-0 md:pb-4', !['restaurant', 'food'].includes(route.name) && 'lg:hidden')}>
+    <div className={cx('fixed inset-x-0 bottom-(--tabs) z-20 px-3 pb-2 md:bottom-0 md:pb-4', !['restaurant', 'food'].includes(route.name) && 'lg:hidden')}>
       <button onClick={() => go('cart')} className="mx-auto flex min-h-13 w-full max-w-3xl items-center justify-between gap-3 rounded-xl bg-[#0f7a51] px-5 py-3.5 text-left text-white shadow-xl">
         <span className="min-w-0 truncate text-sm font-semibold">{n} item{n > 1 ? 's' : ''} · {fmt(bill.total)}{bill.coupon ? ` · ${bill.coupon.code} applied` : ''}</span>
         <span className="shrink-0 font-bold">View cart →</span>
@@ -227,13 +232,13 @@ export default function Layout({ route, children }) {
   const { isFasting } = useDerived()
   const hasCart = state.cart.lines.length > 0
   return (
-    <div className={cx('flex min-h-screen flex-col', hasCart ? 'pb-36 md:pb-20' : 'pb-16 md:pb-0', WHITE.includes(route.name) ? 'bg-white' : 'bg-[#f2f2f6]')}>
+    <div className={cx('flex min-h-screen flex-col', hasCart ? 'pb-[calc(var(--tabs)+5rem)] md:pb-20' : 'pb-(--tabs) md:pb-0', WHITE.includes(route.name) ? 'bg-white' : 'bg-[#f2f2f6]')}>
       <Header route={route} />
-      <TopBar onMenu={() => setDrawer(true)} />
+      <TopBar route={route} onMenu={() => setDrawer(true)} />
       <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-4 md:px-8 md:pt-6">
         <div className="@container">
           {route.name !== 'home' && (
-            <button onClick={() => (route.name === 'order' ? go('orders') : goBack(PARENT[route.name] || 'home'))} className="-ml-2 mb-2 inline-flex min-h-10 items-center gap-1 rounded-full px-2 text-sm font-bold text-gray-800 hover:bg-gray-100" aria-label="Go back">
+            <button onClick={() => leave(route)} className="-ml-2 mb-2 hidden md:inline-flex min-h-10 items-center gap-1 rounded-full px-2 text-sm font-bold text-gray-800 hover:bg-gray-100" aria-label="Go back">
               <ArrowLeft size={18} /> Back
             </button>
           )}

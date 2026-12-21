@@ -11,9 +11,9 @@ export default function Footer() {
     { title: 'Help', links: [['Help & support', 'help'], ['Account', 'profile'], ['About this project', 'about']] },
   ]
   return (
-    <footer className="mt-14 border-t border-gray-200 bg-[#f0f0f5] text-gray-700">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-4 py-10 md:grid-cols-4 md:px-8">
-        <div className="col-span-2 md:col-span-1">
+    <footer className="mt-8 border-t md:mt-14 border-gray-200 bg-[#f0f0f5] text-gray-700">
+      <div className="mx-auto hidden max-w-[1200px] gap-8 px-4 py-10 md:grid md:grid-cols-4 md:px-8">
+        <div className="col-span-1">
           <Wordmark />
           <p className="mt-3 max-w-xs text-sm leading-relaxed">Food delivery designed around student life: budgets, diets, hostels and exams.</p>
         </div>
@@ -24,8 +24,12 @@ export default function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-gray-300/70">
-        <p className="mx-auto max-w-[1200px] px-4 py-5 text-xs leading-relaxed text-gray-600 md:px-8">Campus is a student concept project, not a real delivery service, and isn't affiliated with Swiggy. Restaurants, prices and ratings are sample data, and payments are simulated.</p>
+      {/* Phones already have tabs for most of this, so only the leftovers are listed. */}
+      <div className="flex flex-wrap justify-center gap-x-6 px-4 pt-3 md:hidden">
+        {[['Offers', 'offers'], ['Favourites', 'favourites'], ['About', 'about']].map(([label, to]) => <button key={to} onClick={() => go(to)} className="min-h-11 px-1 text-sm font-semibold">{label}</button>)}
+      </div>
+      <div className="border-gray-300/70 md:border-t">
+        <p className="mx-auto max-w-[1200px] px-4 pb-5 pt-2 text-xs md:pt-5 leading-relaxed text-gray-600 md:px-8">Campus is a student concept project, not a real delivery service, and isn't affiliated with Swiggy. Restaurants, prices and ratings are sample data, and payments are simulated.</p>
       </div>
     </footer>
   )

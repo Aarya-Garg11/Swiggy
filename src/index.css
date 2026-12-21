@@ -9,6 +9,9 @@
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Height of the phone tab bar, including the gesture area on newer phones. */
+:root { --tabs: calc(4rem + env(safe-area-inset-bottom)); }
+
 html, body, #root { height: 100%; }
 body {
   margin: 0;
@@ -18,8 +21,17 @@ body {
   overflow-x: hidden;
 }
 * { min-width: 0; }
-button { cursor: pointer; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:disabled { cursor: not-allowed; }
+
+@media (max-width: 767px) {
+  /* iPhones zoom the page when a field with smaller text is tapped. */
+  input:not([class*="text-xl"], [class*="text-2xl"]), textarea, select { font-size: 16px; }
+  button:active:not(:disabled) { opacity: .75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }

@@ -201,7 +201,7 @@ export function RestaurantMenu({ id }) {
       <Disclaimer className="mt-6" />
 
       {sections.length > 1 && (
-        <div className={cx('pointer-events-none fixed inset-x-0 z-20 mx-auto flex max-w-[800px] flex-col items-center gap-2 px-4', cartHere ? 'bottom-36 md:bottom-24' : 'bottom-20 md:bottom-6')}>
+        <div className={cx('pointer-events-none fixed inset-x-0 z-20 mx-auto flex max-w-[800px] flex-col items-center gap-2 px-4', cartHere ? 'bottom-[calc(var(--tabs)+5rem)] md:bottom-24' : 'bottom-[calc(var(--tabs)+1rem)] md:bottom-6')}>
           {jump && (
             <div className="animate-fadeup pointer-events-auto w-60 rounded-2xl bg-gray-900 p-2 text-white shadow-2xl">
               {sections.map((s) => <button key={s.id} onClick={() => { setJump(false); document.getElementById('menu-' + s.id)?.scrollIntoView({ behavior: 'smooth' }) }} className="flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold hover:bg-white/10">{s.label}<span>{s.dishes.length}</span></button>)}

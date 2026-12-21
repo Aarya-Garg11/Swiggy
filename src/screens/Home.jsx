@@ -105,9 +105,9 @@ export function StudySnacks() {
 function PillToggle({ icon, label, checked, onChange, tone }) {
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
-      className={cx('inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-sm font-semibold ring-1 transition',
+      className={cx('inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold ring-1 transition',
         checked ? tone : 'bg-white text-gray-700 ring-gray-200 hover:ring-gray-300')}>
-      <span aria-hidden>{icon}</span>{label}<span className={cx('rounded-full px-1.5 text-[10px] font-bold leading-4', checked ? 'bg-white/25' : 'bg-gray-100 text-gray-500')}>{checked ? 'ON' : 'OFF'}</span>
+      <span aria-hidden>{icon}</span>{label}<span className={cx('rounded-full px-1.5 text-[10px] font-bold leading-4 max-[359px]:hidden', checked ? 'bg-white/25' : 'bg-gray-100 text-gray-500')}>{checked ? 'ON' : 'OFF'}</span>
     </button>
   )
 }
@@ -419,13 +419,13 @@ export default function Home() {
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-7 md:space-y-10">
       <div>
         <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{greet}{p.name ? `, ${p.name}` : ''}</h1>{p.verified && <span className="lg:hidden"><StudentBadge /></span>}</div>
         <p className="mt-1 flex items-center gap-1 text-sm text-gray-600"><ShieldCheck size={14} className="shrink-0 text-green-700" /> Showing food that suits you: {safeModeSummary(p, d.isFasting)}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex">
           <PillToggle icon="📚" label="Exam week" checked={p.examMode} tone="bg-violet-600 text-white ring-violet-600" onChange={(v) => dispatch({ type: 'profile', patch: { examMode: v } })} />
-          <PillToggle icon="🙏" label="Fasting today" checked={d.isFasting} tone="bg-amber-500 text-white ring-amber-500" onChange={(v) => dispatch({ type: 'fastingOverride', value: v === scheduled ? null : v })} />
+          <PillToggle icon="🙏" label="Fasting" checked={d.isFasting} tone="bg-amber-500 text-white ring-amber-500" onChange={(v) => dispatch({ type: 'fastingOverride', value: v === scheduled ? null : v })} />
         </div>
       </div>
 
@@ -435,14 +435,17 @@ export default function Home() {
       </>}
       <AskHero />
       <MindRow />
-      <RescueDeals />
       <FeatureTiles score={score} />
-      <WeekStrip />
+      <RescueDeals />
+      {/* Phones show the budget in the ask box and points under More, so this would only repeat them. */}
+      <div className="hidden md:block"><WeekStrip /></div>
       {state.mess && <TodaysMealCard />}
       <OfferBanners />
-      <TopRestaurants title={`Top restaurants near ${p.block}`} />
-      <hr className="border-gray-200" />
-      <RestaurantExplorer title="Restaurants with online food delivery" />
+      <div className="hidden space-y-10 md:block">
+        <TopRestaurants title={`Top restaurants near ${p.block}`} />
+        <hr className="border-gray-200" />
+      </div>
+      <RestaurantExplorer short title={`Restaurants near ${p.block}`} />
     </div>
   )
 }
