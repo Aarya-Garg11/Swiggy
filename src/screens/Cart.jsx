@@ -32,12 +32,19 @@ export default function Cart() {
   if (!c.lines.length) return (
     <div>
       <PageHeader title="Cart" />
-      <Card className="flex flex-col items-center gap-3 p-8 text-center">
-        <ShoppingBag size={36} className="text-gray-400" />
-        <p className="font-semibold text-gray-900">Your cart is empty</p>
-        <p className="text-sm text-gray-600">{normal ? 'Add dishes from any restaurant to see them here.' : 'Tell AI Picks your budget and it will build a meal with the best coupon applied.'}</p>
-        <div className="flex flex-wrap justify-center gap-2">{!normal && <Btn onClick={() => go('ai')}>Open AI Picks</Btn>}<Btn variant="outline" onClick={() => go('food')}>Browse restaurants</Btn></div>
-      </Card>
+      <div className="flex flex-col items-center px-4 py-10 text-center md:py-16">
+        <div className="relative grid h-44 w-44 place-items-center rounded-full bg-brand-soft md:h-56 md:w-56">
+          <ShoppingBag size={84} strokeWidth={1.4} className="text-brand" />
+          <span className="absolute right-6 top-8 grid h-10 w-10 place-items-center rounded-full bg-white text-xl shadow-md" aria-hidden>🍛</span>
+          <span className="absolute bottom-8 left-5 grid h-9 w-9 place-items-center rounded-full bg-white text-lg shadow-md" aria-hidden>🥟</span>
+        </div>
+        <p className="mt-6 text-xl font-extrabold text-gray-800">Your cart is empty</p>
+        <p className="mt-1 max-w-sm text-sm text-gray-600">{normal ? 'You can go to the home page to view more restaurants.' : 'Browse restaurants near you, or tell AI Picks your budget and it will build a meal with the best coupon applied.'}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Btn size="lg" className="rounded-lg uppercase tracking-wide" onClick={() => go('food')}>See restaurants near you</Btn>
+          {!normal && <Btn size="lg" variant="outline" className="rounded-lg uppercase tracking-wide" onClick={() => go('ai')}>Open AI Picks</Btn>}
+        </div>
+      </div>
     </div>
   )
 

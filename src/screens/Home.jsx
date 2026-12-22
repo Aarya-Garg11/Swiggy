@@ -4,7 +4,7 @@ import { useStore, useDerived, go, useNow } from '../store.jsx'
 import PaymentSheet from '../components/Payment.jsx'
 import { Card, Btn, Badge, StudentBadge, Progress, SectionTitle, SampleTag, cx, DishRow, useAddToCart, Modal, VegDot } from '../components/ui.jsx'
 import { BudgetMini, PointsMini, TogetherAlerts } from '../components/RightPanel.jsx'
-import { MindRow, OfferBanners, RestaurantExplorer, TopRestaurants } from '../components/Discover.jsx'
+import { MindRow, OfferBanners, RestaurantExplorer, TopRestaurants, SearchBar } from '../components/Discover.jsx'
 import { fmt, unitPrice, rescuePrice } from '../lib/pricing.js'
 import { safeModeSummary, isScheduledFastToday, visible, canOrderFrom } from '../lib/safety.js'
 import { todaysMeal } from '../lib/mess.js'
@@ -421,7 +421,8 @@ export default function Home() {
   return (
     <div className="space-y-7 md:space-y-10">
       <div>
-        <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{greet}{p.name ? `, ${p.name}` : ''}</h1>{p.verified && <span className="lg:hidden"><StudentBadge /></span>}</div>
+        <SearchBar className="mb-5 md:hidden" />
+        <div className="flex flex-wrap items-center gap-2"><h1 className="text-xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{greet}{p.name ? `, ${p.name}` : ''}</h1>{p.verified && <span className="lg:hidden"><StudentBadge /></span>}</div>
         <p className="mt-1 flex items-center gap-1 text-sm text-gray-600"><ShieldCheck size={14} className="shrink-0 text-green-700" /> Showing food that suits you: {safeModeSummary(p, d.isFasting)}</p>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:flex">
           <PillToggle icon="📚" label="Exam week" checked={p.examMode} tone="bg-violet-600 text-white ring-violet-600" onChange={(v) => dispatch({ type: 'profile', patch: { examMode: v } })} />

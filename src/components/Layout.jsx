@@ -93,7 +93,7 @@ function Header({ route }) {
         <div className="w-56"><AddressButton /></div>
         <nav className="ml-auto flex items-center gap-6 xl:gap-9" aria-label="Main">
           {links.map(({ key, label, icon: Icon }) => (
-            <button key={key} onClick={() => go(key)} aria-current={g === key ? 'page' : undefined} className={cx('flex min-h-11 items-center gap-2 text-base font-semibold transition hover:text-brand', g === key ? 'text-brand' : 'text-gray-800')}><Icon size={19} /><span className="max-w-24 truncate">{label}</span></button>
+            <button key={key} onClick={() => go(key)} aria-current={g === key ? 'page' : undefined} className={cx('flex min-h-11 items-center gap-2 text-base font-semibold transition hover:text-brand', g === key ? 'text-brand' : 'text-gray-800')}><Icon size={19} /><span className="max-w-24 truncate">{label}</span>{key === 'offers' && <sup className="-ml-1 text-[10px] font-extrabold tracking-wide text-brand">NEW</sup>}</button>
           ))}
           <div className="group relative">
             <button onClick={() => go('cart')} aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`} className={cx('flex min-h-11 items-center gap-2 text-base font-semibold hover:text-brand', g === 'cart' ? 'text-brand' : 'text-gray-800')}>
@@ -124,16 +124,19 @@ const leave = (route) => (route.name === 'order' ? go('orders') : goBack(PARENT[
 
 function TopBar({ route, onMenu }) {
   const { state } = useStore()
-  const tab = isTabScreen(route, state.profile.accountType === 'normal')
+  const p = state.profile
+  const tab = isTabScreen(route, p.accountType === 'normal')
+  const initial = (p.name || '').trim().charAt(0).toUpperCase()
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 bg-white/95 px-4 md:h-16 backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 bg-white/95 px-4 shadow-[0_1px_0_rgba(2,6,12,.06)] backdrop-blur lg:hidden">
       <button onClick={onMenu} className="hidden h-11 w-11 place-items-center rounded-xl hover:bg-gray-100 md:grid" aria-label="Open menu"><Menu /></button>
       {!tab && <button onClick={() => leave(route)} className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-gray-100 md:hidden" aria-label="Go back"><ArrowLeft size={22} /></button>}
-      <button onClick={() => go('home')} aria-label="Home" className={cx('shrink-0', !tab && 'hidden md:block')}><Wordmark small /></button>
-      <div className={cx('flex min-w-0 items-center gap-2 md:ml-auto', tab && 'ml-auto')}>
+      <button onClick={() => go('home')} aria-label="Home" className="hidden shrink-0 md:block"><Wordmark small /></button>
+      <div className="flex min-w-0 flex-1 items-center gap-2 md:ml-auto md:flex-none">
         <AddressButton />
-        {state.profile.verified && <span className="hidden sm:inline"><StudentBadge /></span>}
+        {p.verified && <span className="hidden sm:inline"><StudentBadge /></span>}
       </div>
+      <button onClick={() => go('profile')} aria-label="Profile" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-[#ff8a3d] text-base font-extrabold text-white shadow-sm md:hidden">{initial || <User size={20} />}</button>
     </header>
   )
 }
@@ -171,13 +174,14 @@ function BottomTabs({ route }) {
   const g = routeGroup(route.name)
   const main = normal ? ['home', 'food', 'orders', 'help', 'profile'] : ['home', 'ai', 'food', 'together']
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Tabs">
+    <nav className="fixed inset-x-0 bottom-0 z-30 bg-white shadow-[0_-4px_16px_rgba(40,44,63,.10)] pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Tabs">
       <div className="grid grid-cols-5">
         {tabs.map(({ key, label, icon: Icon }) => {
           const active = key === 'more' ? !main.includes(g) : g === key
           return (
-            <button key={key} onClick={() => go(key)} aria-current={active ? 'page' : undefined} className={cx('flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold', active ? 'text-brand-ink' : 'text-gray-600')}>
-              <span className={cx('grid h-8 w-14 place-items-center rounded-full transition-colors', active && 'bg-brand-soft')}><Icon size={22} className={active ? 'text-brand' : ''} /></span>
+            <button key={key} onClick={() => go(key)} aria-current={active ? 'page' : undefined} className={cx('relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold tracking-wide', active ? 'text-brand' : 'text-gray-600')}>
+              {active && <span className="absolute inset-x-5 top-0 h-[3px] rounded-b-full bg-brand" aria-hidden />}
+              <Icon size={23} strokeWidth={active ? 2.4 : 1.9} />
               {label}
             </button>
           )

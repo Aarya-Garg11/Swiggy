@@ -1,6 +1,6 @@
 // Browsing sections shared by both home pages and the search page.
 import React, { useState } from 'react'
-import { ChevronDown, Check, X, SlidersHorizontal } from 'lucide-react'
+import { ChevronDown, Check, X, SlidersHorizontal, Search, Mic } from 'lucide-react'
 import Carousel from './Carousel.jsx'
 import { useStore, useDerived, go, isNormalUser } from '../store.jsx'
 import { Badge, Btn, Modal, Photo, RestaurantCard, cx } from './ui.jsx'
@@ -24,6 +24,26 @@ const MIND = [
   { label: 'Desserts', photo: 'dish/d1301', q: 'sweet' },
   { label: 'Chai', photo: 'chai', q: 'chai' },
 ]
+
+const HINTS = ['biryani', 'pizza', 'momos', 'dosa', 'thali', 'chai', 'paneer', 'desserts']
+
+/** App-style search bar with a rotating "Search for '…'" hint. Opens the search page. */
+export function SearchBar({ className }) {
+  const [i, setI] = useState(0)
+  React.useEffect(() => {
+    const t = setInterval(() => setI((x) => (x + 1) % HINTS.length), 2500)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <button onClick={() => go('food')} aria-label="Search for restaurants and food"
+      className={cx('flex h-12 w-full items-center gap-3 rounded-xl bg-white px-4 text-left shadow-[0_2px_10px_rgba(40,44,63,.12)] ring-1 ring-gray-200 transition hover:ring-gray-300 md:h-13', className)}>
+      <span className="min-w-0 flex-1 truncate text-[15px] text-gray-500">Search for <span key={i} className="animate-fadeup inline-block font-semibold text-gray-700">'{HINTS[i]}'</span></span>
+      <Search size={20} className="shrink-0 text-gray-800" />
+      <span className="h-6 w-px bg-gray-200" aria-hidden />
+      <Mic size={20} className="shrink-0 text-brand" aria-hidden />
+    </button>
+  )
+}
 
 export function MindRow({ title = "What's on your mind?" }) {
   return (
