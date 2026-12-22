@@ -9,20 +9,21 @@ import { photoUrl, restaurantPhoto } from '../data/photos.js'
 import { checkItem } from '../lib/safety.js'
 import { dishesOf, isPureVeg, lowestPrice, costForTwo } from '../lib/meta.js'
 
+// Photos for this row live in public/food/mind/ (credits in its credits.json).
 const MIND = [
-  { label: 'Biryani', photo: 'biryani', q: 'biryani' },
-  { label: 'Pizza', photo: 'dish/d1101', q: 'pizza' },
-  { label: 'Thali', photo: 'thali', q: 'thali' },
-  { label: 'Momos', photo: 'dish/d1001', q: 'momo' },
-  { label: 'Dosa', photo: 'dosa', q: 'dosa' },
-  { label: 'Rolls & wraps', photo: 'wrap', q: 'wrap' },
-  { label: 'Healthy bowls', photo: 'bowl', q: 'bowl' },
-  { label: 'Pure Jain', photo: 'dish/d202', q: 'jain' },
-  { label: 'Poha', photo: 'poha', q: 'poha' },
-  { label: 'Punjabi', photo: 'dish/d901', q: 'punjabi' },
-  { label: 'Maggi', photo: 'maggi', q: 'maggi' },
-  { label: 'Desserts', photo: 'dish/d1301', q: 'sweet' },
-  { label: 'Chai', photo: 'chai', q: 'chai' },
+  { label: 'Biryani', photo: 'mind/biryani', q: 'biryani' },
+  { label: 'Pizza', photo: 'mind/pizza', q: 'pizza' },
+  { label: 'Thali', photo: 'mind/thali', q: 'thali' },
+  { label: 'Momos', photo: 'mind/momos', q: 'momo' },
+  { label: 'Dosa', photo: 'mind/dosa', q: 'dosa' },
+  { label: 'Rolls & wraps', photo: 'mind/rolls', q: 'wrap' },
+  { label: 'Healthy bowls', photo: 'mind/bowls', q: 'bowl' },
+  { label: 'Pure Jain', photo: 'mind/jain', q: 'jain' },
+  { label: 'Poha', photo: 'mind/poha', q: 'poha' },
+  { label: 'Punjabi', photo: 'mind/punjabi', q: 'punjabi' },
+  { label: 'Maggi', photo: 'mind/maggi', q: 'maggi' },
+  { label: 'Desserts', photo: 'mind/desserts', q: 'sweet' },
+  { label: 'Chai', photo: 'mind/chai', q: 'chai' },
 ]
 
 const HINTS = ['biryani', 'pizza', 'momos', 'dosa', 'thali', 'chai', 'paneer', 'desserts']

@@ -14,7 +14,8 @@ function PhotoCredits({ onClose }) {
     Promise.all([
       fetch(`${base}food/credits.json`).then((r) => r.json()).then((c) => Object.entries(c)),
       fetch(`${base}food/dish/credits.json`).then((r) => r.json()).then((c) => Object.entries(c).filter(([k]) => OWN.includes(k)).map(([k, v]) => ['dish/' + k, v])).catch(() => []),
-    ]).then(([a, b]) => setList([...a, ...b])).catch(() => setList([]))
+      fetch(`${base}food/mind/credits.json`).then((r) => r.json()).then((c) => Object.entries(c).map(([k, v]) => ['mind/' + k, v])).catch(() => []),
+    ]).then(([a, b, m]) => setList([...m, ...a, ...b])).catch(() => setList([]))
   }, [])
   return (
     <Modal title="Photo credits" onClose={onClose} wide>
